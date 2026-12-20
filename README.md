@@ -24,18 +24,24 @@ The paper also asks whether worked solutions can help an early planner, how well
 | Are selections more similar within MMLU subjects? | [Subject matrices and method](results/subjects/) · [Interactive chart](paper/MMLU-neuron-similarity.html) |
 | Does the math advantage change with depth? | [Three-seed depth comparison](results/depth-adaptation/) |
 
+### Follow-up to Section 7.3
+
+[Does an untrained projection reproduce the MMLU subject gap?](results/subjects/random_projection/) The random control also produced a positive gap in all 57 subjects. The trained NT showed a larger average gap. The comparison, ten draws and paired uncertainty estimates are included on the main branch as a supplement to preprint v1.1.2.
+
 ### Verify from saved observations
 
 Run these commands with Python 3.10 or later. NumPy is the only required package for the offline checks.
 
 ~~~sh
-git clone --branch v1.1.2 https://github.com/travishub09/Early-Neuron-Prediction.git
+git clone --branch main https://github.com/travishub09/Early-Neuron-Prediction.git
 cd Early-Neuron-Prediction
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python verify.py
 ~~~
+
+For the exact paper snapshot, check out tag `v1.1.2`. The follow-up lives on `main`.
 
 The checker verifies file digests, reproduces the baseline ledger, pairs question scores, recalculates retention and bootstrap intervals, and repeats the MMLU permutation test from the saved matrices. It runs locally without a GPU or model download. It starts from scored observations, so it cannot verify generation or grading from scratch.
 

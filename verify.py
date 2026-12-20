@@ -8,6 +8,7 @@ import sys
 
 import numpy as np
 from results.subjects.stats import contrasts
+from results.subjects.random_projection.check import verify as verify_random_projection
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'results'
@@ -123,6 +124,7 @@ def main():
     depth('fixed-targets')
     depth('depth-adaptation')
     subjects()
+    verify_random_projection()
     print('All offline checks passed.')
 
 

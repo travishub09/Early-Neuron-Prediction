@@ -2,9 +2,11 @@
 
 [Question-only estimates](question-only/summary.json) · [Five-shot estimates](five-shot/summary.json) · [Protocol](protocol.json) · [Statistics](stats.py) · [Interactive chart](../../paper/MMLU-neuron-similarity.html)
 
+**New comparison.** [Random projection of the same layer-2 state](random_projection/) tests how much subject separation an untrained selector can produce. This supplement is separate from the two prompt conditions in Table 11.
+
 The question-only condition removes both the subject heading and the demonstrations. We fitted a threshold shift on 758 validation prompts and checked it on 728 separate prompts. The standard five-shot condition uses its own calibration. The same frozen Mistral planner scores the final prompt token in both conditions. This is a single-seed analysis.
 
-Each folder includes the following files.
+Each of the two prompt folders includes the following files.
 
 - `observations.json.gz` contains one row per test question with its index, subject, inclusion flag, split half for included questions, correctness and retained neuron count per layer. The analysis excludes every occurrence of duplicated stems or document hashes, leaving 13,711 of 14,042 questions.
 - `mask.npy`, `block1.npy` and `block2.npy` are arrays of shape 30 × 57 × 57. Axes are layer or planner step, subject in half A and subject in half B. Use the subject ordering in `summary.json`. The mask represents Mistral neurons kept by NT. The other two signals are post-GELU vectors inside NT.

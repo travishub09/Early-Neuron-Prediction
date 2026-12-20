@@ -1,0 +1,9 @@
+{
+  "nt_gap_over_random_gap": 1.8636505948681732,
+  "definition": "Ratio of the two descriptive subject gaps, not an explained fraction.",
+  "source": "comparison.json",
+  "pointers": [
+    "/nt/gap",
+    "/random_mean/gap"
+  ]
+}

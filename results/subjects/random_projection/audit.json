@@ -1,0 +1,11 @@
+{
+  "unique_mask_hashes": 300,
+  "replay": true,
+  "reference_coverage": true,
+  "independent_aggregation": true,
+  "top_half_lattice": true,
+  "retention": true,
+  "paired_interval": true,
+  "mean_difference": 0.038265789887408384,
+  "subjects_nt_higher": 46
+}
