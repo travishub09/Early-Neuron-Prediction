@@ -11,8 +11,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \ifdefined\pdfgentounicode\pdfgentounicode=1\fi
-\definecolor{ink}{HTML}{162D3D}
-\definecolor{muted}{HTML}{435B6B}
+\colorlet{ink}{black}
+\colorlet{muted}{black}
 \definecolor{rulegray}{HTML}{A7B9C1}
 \titleformat{\section}{\raggedright\color{ink}\fontsize{14}{16}\selectfont\bfseries}{\thesection}{.60em}{}
 \titleformat{\subsection}{\raggedright\color{ink}\fontsize{11.4}{13.1}\selectfont\bfseries}{\thesubsection}{.55em}{}
@@ -424,7 +424,7 @@ Prompt & NT & GRIFFIN & NeuroPrefetcher\\\midrule
 1,024 & 14.1 (40.3) & 106.5 (40.0) & 475.1 (40.0)\\\bottomrule
 \end{tabular*}\label{tab:cont}\tabend
 }{
-\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.0.0) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
+\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.0.1) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
 \lead{AI assistance.}The author used Claude (Anthropic) and Codex (OpenAI) to assist with experiment code, execution, verification, writing, editing and figures. The author designed the study and is responsible for the manuscript.
 }
 \pair{

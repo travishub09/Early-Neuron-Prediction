@@ -10,6 +10,9 @@ dest=Path(__file__).resolve().parents[1]/'rebuilt-figures'
 ink='#132e42';teal='#007769';brick='#bd4e20';grey='#465b6b';line='#cdd7dc';blue='#355f9d';plum='#794581'
 mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42,'text.color':ink,'axes.labelcolor':ink,'xtick.color':grey,'ytick.color':grey,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.edgecolor':line,'axes.axisbelow':True,'xtick.major.size':0,'ytick.major.size':0,'ytick.minor.size':0,'axes.titlepad':5,'axes.titlesize':8.6,'legend.frameon':False,'legend.fontsize':7.3,'axes.unicode_minus':True})
 def save(name):
+ # Keep the data palette separate from typography, including axis ticks and legends.
+ for label in plt.gcf().findobj(mpl.text.Text):
+  label.set_color('black')
  plt.savefig(dest/(name+'.pdf'),metadata={'Creator':'Matplotlib','CreationDate':None})
  plt.close()
 def plot(res):

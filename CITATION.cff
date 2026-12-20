@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using these results or methods."
 title: "How Early Can We Predict Which Neurons a Token Needs? Planning Per-Neuron Masks in SwiGLU Language Models"
-version: "1.0.0"
+version: "1.0.1"
 type: dataset
 authors:
   - family-names: Waters
     given-names: Travis
 repository-code: "https://github.com/travishub09/Early-Neuron-Prediction"
-url: "https://github.com/travishub09/Early-Neuron-Prediction/blob/v1.0.0/paper/Waters_2026_Early_Neuron_Prediction.pdf"
+url: "https://github.com/travishub09/Early-Neuron-Prediction/blob/v1.0.1/paper/Waters_2026_Early_Neuron_Prediction.pdf"

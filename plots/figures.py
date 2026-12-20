@@ -19,6 +19,9 @@ mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42
 dest=root/'rebuilt-figures'
 dest.mkdir(exist_ok=True)
 def save(name):
+ # Keep the data palette separate from typography, including axis ticks and legends.
+ for label in plt.gcf().findobj(mpl.text.Text):
+  label.set_color('black')
  plt.savefig(dest/(name+'.pdf'),metadata={'Creator':'Matplotlib','CreationDate':None})
  plt.close()
 def title(ax,label):ax.set_title(label,loc='left',weight='bold',color=ink)
