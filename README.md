@@ -2,9 +2,9 @@
 
 **Planning Per-Neuron Masks in SwiGLU Language Models**
 
-Travis Waters · December 2026 preprint · v1.0.1
+Travis Waters · December 2026 preprint · v1.1.0
 
-[Read the paper](paper/Waters_2026_Early_Neuron_Prediction.pdf) · [Find a table or figure](PAPER-INDEX.md) · [LaTeX source](paper/source/main.tex) · [Source ZIP](paper/Waters_2026_arXiv_source.zip) · [Planner weights](checkpoints/README.md)
+[Read the paper](paper/Waters_2026_Early_Neuron_Prediction.pdf) · [Find a table or figure](PAPER-INDEX.md) · [LaTeX source](paper/source/main.tex) · [Source ZIP](paper/Waters_2026_arXiv_source.zip) · [Submission fields](paper/arXiv%20submission%20fields.txt) · [Planner weights](checkpoints/README.md)
 
 Qwen has 28 layers. Suppose we stop after the second. Can we already tell which neurons to keep in layer 28? The Neural Transformer (NT) uses an early hidden state and a record of the previous token’s strong activations to plan per-neuron masks for later layers. We train NT while keeping each language model frozen.
 
@@ -29,7 +29,7 @@ The paper also asks whether worked solutions can help an early planner, how well
 Run these commands with Python 3.10 or later. NumPy is the only required package for the offline checks.
 
 ~~~sh
-git clone --branch v1.0.1 https://github.com/travishub09/Early-Neuron-Prediction.git
+git clone --branch v1.1.0 https://github.com/travishub09/Early-Neuron-Prediction.git
 cd Early-Neuron-Prediction
 python3 -m venv .venv
 . .venv/bin/activate

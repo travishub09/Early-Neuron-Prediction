@@ -1,0 +1,17 @@
+Title
+How Early Can We Predict Which Neurons a Token Needs? Planning Per-Neuron Masks in SwiGLU Language Models
+
+Author
+Travis Waters
+
+Abstract
+How predictable are the MLP computations of a SwiGLU language model? By asking where prediction works and where it breaks down, we can learn what information different layers provide. We train a Neural Transformer (NT) for each of three frozen models, Qwen3-1.7B-Base, SmolLM3-3B-Base and Mistral-7B-v0.1. NT uses the layer-2 hidden state and the previous token's strong activations to choose neurons for the remaining layers. On Qwen, perplexity rises only 8.60% at 51.62% retention. Arithmetic tells a different story. On GSM8K, NT scores 55.19% at 49.43% retention against 71.95% at 49.14% for local magnitude selection. Without history, reading layer 16 instead of layer 2 improves Qwen's accuracy by 7.96 percentage points even when NT predicts the same twelve layers (50.91% versus 49.94% kept). At layer 2, training NT on worked solutions beats training it on the same number of general-text tokens by 13.12 points on Qwen (49.08% versus 48.52% kept) and 21.33 on SmolLM3 (46.35% versus 46.95%) across three adaptation seeds. Text perplexity worsens in every pair, and transfer to other math tests is inconsistent. On MMLU, NT selects more similar sets of neurons within subjects even without subject labels or examples (50.31% kept on Mistral). We suggest that later hidden states, previous-token history and task-specific training provide partly redundant information about which neurons matter.
+
+Comments
+12 pages, 9 figures, 14 tables
+
+Suggested primary category
+cs.LG (Machine Learning)
+
+Suggested cross-list
+cs.CL (Computation and Language)
