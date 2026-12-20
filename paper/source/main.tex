@@ -118,7 +118,9 @@ These scores need not estimate activation magnitudes. The earlier masks are pred
 \p{The first term compares hidden vectors. The second compares probabilities over the full vocabulary. The last charges for keeping neurons. We raise $\alpha$ when retention exceeds its target and lower it when retention falls short.}
 \onecolumn
 \section{Training and Evaluation}
-\vspace{-9pt}
+% Match the heading-to-subheading distance in Sections 3, 5 and 6
+% when the two subsections start in side-by-side minipages.
+\vspace{-5.6pt}
 \pair{
 \subsection{Training the planner}
 \p{We freeze three pretrained backbones, Qwen3-1.7B-Base \citep{qwen}, SmolLM3-3B-Base \citep{smol} and Mistral-7B-v0.1 \citep{mistral}. We train a separate NT for each. We use 512-token windows of FineWeb-Edu \citep{fineweb}, CodeParrot-clean \citep{codeparrot} and UltraChat 200k \citep{chat,ding} in an 80/10/10 token ratio.}
@@ -425,7 +427,7 @@ Prompt & NT & GRIFFIN & NeuroPrefetcher\\\midrule
 1,024 & 14.1 (40.3) & 106.5 (40.0) & 475.1 (40.0)\\\bottomrule
 \end{tabular*}\label{tab:cont}\tabend
 }{
-\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.1.1) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
+\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.1.2) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
 \lead{AI assistance.}The author used Claude (Anthropic) and Codex (OpenAI) to assist with experiment code, execution, verification, writing, editing and figures. The author designed the study and is responsible for the manuscript.
 }
 \vspace{10pt}
