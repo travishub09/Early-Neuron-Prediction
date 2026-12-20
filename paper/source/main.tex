@@ -22,17 +22,23 @@
 \setlength{\bibsep}{1.5pt}
 \hypersetup{pdftitle={How Early Can We Predict Which Neurons a Token Needs?},pdfauthor={Travis Waters},pdfsubject={Planning per-neuron masks in frozen SwiGLU language models}}
 \setlength{\emergencystretch}{1.6em}
+\finalhyphendemerits=1000000
+% A heading can leave a minipage in its initial state. Preserve separation
+% before run-in headings and captions even after the first paragraph.
+\newcommand{\blockgap}[1]{\par\ifdim\prevdepth>-999pt\relax
+  \ifdim\lastskip<#1\relax\vspace{\dimexpr#1-\lastskip\relax}\fi\fi}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
 \newlength{\cw}\setlength{\cw}{\dimexpr(\textwidth-\columnsep)/2\relax}
 \newcommand{\p}[1]{\par #1\par}
-\newcommand{\lead}[1]{\par\addvspace{8pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\lead}[1]{\blockgap{7pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\finding}[1]{\blockgap{7pt}{\raggedright\hyphenpenalty=10000\noindent\textbf{#1}\par}\nobreak\vspace{2pt}\noindent\ignorespaces}
 \newcommand{\colbody}[1]{\begin{minipage}[t]{\cw}\vspace{0pt}\setlength{\parskip}{0pt}\setlength{\parindent}{1em}\ignorespaces#1\par\end{minipage}}
 \newcommand{\pair}[2]{\par\noindent\colbody{#1}\hfill\colbody{#2}\par}
 \newcommand{\panel}[2]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=\csname width#1\endcsname\linewidth]{figures/#1.pdf}\par\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par\addvspace{9pt}}
-\newcommand{\tabstart}[1]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{#1}\vspace{3pt}\small\renewcommand{\arraystretch}{1.03}\setlength{\tabcolsep}{2pt}}
+\newcommand{\tabstart}[1]{\blockgap{7pt}\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{#1}\vspace{3pt}\small\renewcommand{\arraystretch}{1.03}\setlength{\tabcolsep}{2pt}}
 \newcommand{\tabend}{\par\end{minipage}\par\addvspace{7pt}}
-\newcommand{\smallnote}[1]{\par\noindent{\small #1\par}}
+\newcommand{\smallnote}[1]{\par{\fontsize{8.75}{11}\selectfont\raggedright\hyphenpenalty=10000\noindent #1\par}\addvspace{8pt}}
 \title{How Early Can We Predict Which Neurons a Token Needs?\\Planning Per-Neuron Masks in SwiGLU Language Models}
 \author{Travis Waters\\Independent Researcher}
 \date{December 2026 (preprint)}
@@ -59,9 +65,9 @@ How predictable are the MLP computations of a SwiGLU language model? By asking w
 \p{We can test that last idea without teaching Qwen any more math. Can it get more problems right just by changing which neurons we keep?}
 
 \lead{Our contribution.}We introduce NT, a new way to predict per-neuron sparsity in SwiGLU models using an early hidden state and the previous token's neuron history. On Mistral, perplexity rises far less with NT than with GRIFFIN or NeuroPrefetcher at comparable retention (Table~\ref{tab:cont}).
-\p{We show how perplexity changes with sparsity and how neuron selection varies by subject. On GSM8K, later hidden states can partly compensate for missing history or math training.}
+\p{We show how perplexity changes with sparsity and how neuron selection varies by subject. On GSM8K, later hidden states can partly compensate for missing history or math~training.}
 \section{Related Work}
-\p{Deja Vu predicts contextual sparsity in upcoming computations \citep{dejavu}. ShadowLLM uses an early predictor informed by gradient-based importance \citep{shadow}. Sedghi et al.\ study how early representations predict attention-head importance \citep{sedghi}. We focus on individual neurons in the feed-forward layers and ask how far ahead a single plan can reach.}
+\p{Deja Vu predicts contextual sparsity in upcoming computations \citep{dejavu}. ShadowLLM uses an early predictor informed by gradient-based importance \citep{shadow}. Sedghi et al.\ study how early representations predict attention-head importance \citep{sedghi}. We focus on individual neurons in the feed-forward layers and ask how far ahead a single~plan~can~reach.}
 \p{GRIFFIN selects neurons once per prompt \citep{griffin}. NeuroPrefetcher predicts a pattern from a fixed vocabulary for each later MLP in one pass \citep{neuro}. NT predicts individual neuron masks in sequence for each token.}
 \p{SwiGLU \citep{glu} produces few exact zeros, as the DIP study shows \citep{dip}. DIP prunes inputs to the MLP projections. Our local reference adapts TEAL \citep{teal} to the MLP alone. It observes each layer's activations before choosing which contributions to keep.}
 \begin{figure}[t]
@@ -87,7 +93,7 @@ How predictable are the MLP computations of a SwiGLU language model? By asking w
 \newpage
 \p{\noindent The second input is a record of the previous token. For each neuron, we estimate the 75th percentile of its absolute activation on reserved data. We mark it as strong if it was observed and its magnitude exceeded its own cutoff. Each neuron in each layer has a learned embedding. We sum the embeddings of the strong neurons.}
 
-\p{Let $b_{t-1}^{(j)}$ be the strong-neuron bits in layer $j$, and let $v_t$ indicate that the previous record is available. NT starts from}
+\p{Let $b_{t-1}^{(j)}$ be the strong-neuron bits in layer $j$, and let $v_t$ indicate that the previous record is available. NT starts~from}
 \begin{equation}
  c_t=W_h\frac{h_t^{(2)}}{\mathrm{rms}(h_t^{(2)})}
   +v_t\!\left(e+\sum_{j=1}^L E_j b_{t-1}^{(j)}\right).
@@ -129,11 +135,11 @@ Mistral & 10 & 2 & 25 to 60 & 1\\\bottomrule
 \p{NT-50 targets 50\% retention. On Mistral, we train for 25M end-to-end tokens at NT-50 and continue to 40M, 50M and 60M cumulative tokens for NT-40, NT-30 and NT-20. In the original text experiments, the planners contain 126.5M, 292.7M and 337.0M parameters for Qwen, SmolLM3 and Mistral, respectively.}
 }{
 \subsection{What counts as a good prediction?}
-\lead{Text.}We calculate next-token perplexity (PPL) on 63 held-out documents comprising 24 web, 15 code and 24 conversation samples. We pool token losses before exponentiating. Relative PPL increase is $100(\mathrm{PPL}_S/\mathrm{PPL}_D-1)$. Lower is better. Each comparison uses identical tokens and positions.
+{\rightskip=0pt plus .9em\relax\noindent\textbf{Text.}\enspace We calculate next-token perplexity (PPL) on 63 held-out documents comprising 24 web, 15 code and 24 conversation samples. We pool token losses before exponentiating. Relative PPL increase is \mbox{$100(\mathrm{PPL}_S/\mathrm{PPL}_D-1)$}. Lower is better. Each comparison uses identical tokens and positions.\par}
 \lead{GSM8K.}We give the model eight demonstrations and ask it to solve each of the 1,319 test problems \citep{gsm}. It generates greedily for up to 512 tokens. We check the normalized final number after \texttt{\#\#\#\#}. An unparseable answer is incorrect.
 \lead{MMLU.}In the standard test, the model sees five examples and chooses among four answer letters on 14,042 questions across 57 subjects \citep{mmlu}. Only the last prompt token is routed. On GSM8K, the last prompt token and all subsequent live predictions are routed.
 \lead{HellaSwag.}On Mistral, we rank the supplied endings for 10,042 validation examples by length-normalized log likelihood \citep{hella}. Dense prefill scores the first token of each ending. We mask subsequent answer-token computations.
-\subsection{Retention and uncertainty}
+\par\vspace{6pt}\subsection{Retention and uncertainty}
 \p{Retention is the fraction of eligible neurons kept across scored tokens. Longer solutions carry more weight. Each question contributes one accuracy score.}
 \p{We report paired 95\% bootstrap intervals, resampling questions or whole text documents within domains. Question intervals hold trained weights fixed. Across seeds, we use the same question draws and report seed variability separately. Differences in accuracy or retention are in percentage points (pp).}
 }
@@ -154,7 +160,7 @@ SmolLM3-3B & 71.04 & 8.72 (24.20) & 36.24 (47.78) & $-34.8$ [$-37.7,-31.9$] & 44
 \p{\noindent On Qwen, recalibration raised accuracy from 33.13\% to 55.19\% (Table~\ref{tab:cal}). This still left a large gap. Was keeping half the neurons simply too aggressive for this task?}
 \subsection{NT and other ways to choose neurons}
 \p{We implemented a TEAL-style rule \citep{teal} for MLPs only. It keeps a neuron if the absolute value entering the down projection exceeds a layer-specific cutoff. We use the same first two dense layers and the same decoder as NT.}
-\tabstart{GSM8K, single seed. Local accuracy (retention), both in percent. The gap is local minus task-calibrated NT in Table~\ref{tab:cal}, in pp.}
+\tabstart{GSM8K, single seed. Local accuracy (retention), both in percent. The gap is local minus task-calibrated NT in~Table~\ref{tab:cal},~in~pp.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 Model & Local & Gap [95\% CI]\\\midrule
 Mistral & 40.26 (49.62) & $+4.5$ [2.3, 6.9]\\
@@ -182,7 +188,7 @@ Mistral & 62.43 & 58.13 (27.13) & 60.93 (51.10)\\
 Qwen & 62.43 & 60.97 (56.23) & ---\\
 SmolLM3 & 61.37 & 53.69 (29.38) & 58.20 (49.96)\\\bottomrule
 \end{tabular*}\label{tab:mmlu}\tabend
-\p{After calibration, SmolLM3 scores 58.20\% on MMLU against 61.37\% for dense. On GSM8K, it scores 36.24\% against 71.04\%. Retention is 49.96\% and 47.78\%, respectively.}
+{\rightskip=0pt plus .75em\relax\p{After calibration, SmolLM3 scores 58.20\% on MMLU against 61.37\% for dense. On GSM8K, it scores 36.24\% against 71.04\%. Retention is 49.96\% and 47.78\%,~\mbox{respectively.}}}
 \lead{HellaSwag.}For Mistral, we used our implementation of GRIFFIN's scoring rule \citep{griffin} and NeuroPrefetcher's released predictor and centroids \citep{neuro}. We fit NT's cutoffs on HellaSwag training examples for the two higher budgets.
 \tabstart{Mistral-7B on HellaSwag. Length-normalized accuracy (retention on sparse answer tokens), both in percent. Dense accuracy is 81.18\% at full retention. Single seed.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}\toprule
@@ -218,7 +224,7 @@ SmolLM3-3B & 33.9 (50.4) & 57.2 (39.8) & 97.0 (29.9) & 185.6 (20.3)\\\bottomrule
 \vspace{-4pt}
 \pair{
 \p{\noindent Suppose we let NT see a few more layers. The \emph{commit depth} is the last layer NT can read for the current token. At depth zero, it gets the token embedding. At depth two, it gets the hidden state after layer 2. In both cases, NT predicts the masks for layers 3--28.}
-\p{What changes when we wait until layer 8? Layers 1 and 2 still run densely. Layers 3--8 choose their neurons locally from observed magnitudes, and NT chooses for layers 9--28. If we wait until layer 16, NT plans layers 17--28. At the endpoint, we select locally in every eligible layer.}
+\p{What changes when we wait until layer 8? Layers 1 and 2 still run densely. Layers 3--8 choose their neurons locally from observed magnitudes, and NT chooses for layers 9--28. If we wait until layer 16, NT plans layers 17--28. At the endpoint, we select locally in every eligible~layer.}
 }{
 \p{\noindent We trained Qwen planners with and without the explicit previous-token record at each readout. These are general-text planners with a 50\% training target. The comparison uses a single matched training seed. Each arm has its own text and GSM8K calibration.}
 \p{With history, GSM8K accuracy changes little between layers 2 and 8, from 55.19\% to 57.47\% at 49.43\% and 49.64\% retention. It then rises to 70.66\% at 49.71\% retention, close to the local rule's 71.95\% at 49.14\%. Without history, the gain starts much earlier.}
@@ -241,7 +247,7 @@ Local & 0 & \multicolumn{2}{c}{0.97 (50.20)} & \multicolumn{2}{c}{71.95 (49.14)}
 \lead{What does history add?}Look at layer 4. With history, PPL rises 7.82\% at 50.97\% retention. Without it, PPL rises 7.85\% at 51.14\%. The paired interval for the raw PPL difference (without minus with) is $[-0.026,0.027]$.
 \p{Yet history adds 4.78 points on GSM8K [2.20, 7.36]. Higher retention (49.64\% versus 48.48\%) could explain part of the gain.}
 \p{After layer 4, history helps less on GSM8K. At layer 16, accuracy is 70.66\% with history and 70.36\% without it (Table~\ref{tab:depth}). This suggests that much of what the previous token's path tells NT about neuron importance also becomes available in the current token's later hidden states.}
-\lead{A confound.}The jump after layer 8 suggests that later layers may supply information useful for reasoning. But at layer 16, NT also makes eight fewer predictions. It may avoid difficult layers or make fewer errors that carry forward.
+\lead{A confound.}The jump after layer 8 suggests that later layers may supply information useful for reasoning. But at layer 16, NT also makes eight fewer predictions. It may avoid difficult layers or make fewer errors that carry~forward.
 \subsection{Predicting the same twelve layers}\label{sec:fixed}
 \p{Would waiting until layer 16 still help if every planner had to predict the same twelve layers? We trained ten Qwen planners to choose neurons for layers 17--28. In every case, layers 1--2 run densely and layers 3--16 use local magnitude selection. We penalize and calibrate retention only in layers 17--28.}
 \p{How can a planner reading layer 2 start at layer 17? We train it to predict the mask for layer 17 first. It uses that prediction to plan layer 18, and so on. It makes all twelve decisions before Qwen runs layer 3, without seeing what happens in layers 3--16.}
@@ -259,7 +265,7 @@ Readout & With history & Without\\\midrule
 Local & \multicolumn{2}{c}{71.87 (50.01)}\\\bottomrule
 \end{tabular*}\label{tab:fixed}\tabend
 \lead{Does waiting still help?}Yes. Without history, the layer-2 planner gets 828 of 1,319 GSM8K questions right. The layer-16 planner gets 933 right. That is a gain of 7.96 points [5.46, 10.39] at 49.94\% and 50.91\% retention, respectively. Both planners predict the same twelve layers, so a shorter plan alone cannot explain the gain. This suggests that the layer-16 hidden state makes it easier for NT to identify which neurons matter for GSM8K.
-\lead{Where did the jump go?}Look at layer 8 with history. When NT planned layers 9--28, it scored 57.47\% (Table~\ref{tab:depth}). When local selection handled layers 9--16 and NT planned layers 17--28, it scored 69.98\%. Waiting until layer 16 now adds just 0.30 points [$-1.59$, 2.27] with history and 1.44 points [$-0.68$, 3.56] without it. This suggests that much of the original jump reflected the difficulty of choosing neurons for layers 9--16 in advance.
+\lead{Where did the jump go?}Look at layer 8 with history. When NT planned layers 9--28, it scored 57.47\% (\mbox{Table~\ref{tab:depth}}). When local selection handled layers 9--16 and NT planned layers 17--28, it scored 69.98\%. Waiting until layer 16 now adds just 0.30 points [$-1.59$, 2.27] with history and 1.44 points [$-0.68$, 3.56] without it. This suggests that much of the original jump reflected the difficulty of choosing neurons for layers 9--16 in advance.
 \lead{Can history make up for committing early?}At layer 2, adding history raises accuracy from 62.77\% to 67.17\%, a gain of 4.40 points [2.27, 6.75]. At layer 16, we see no clear benefit ($-0.45$ points [$-2.27$, 1.44]), though the retention difference exceeds our tolerance.
 \p{With history, the advantage of waiting falls from 7.96 to 3.11 points [0.83, 5.31]. The previous token's path can make up for much of the cost of committing early. It seems to tell NT something about which neurons to keep that the current token's hidden state reveals later.}
 }
@@ -270,7 +276,7 @@ Local & \multicolumn{2}{c}{71.87 (50.01)}\\\bottomrule
 \subsection{Worked solutions at layer 2}
 \p{Did NT-50 struggle on GSM8K because it had seen too little math? We gave the planner worked solutions and left the language model frozen.}
 \p{For each model, we started with two copies of its layer-2 NT-50. One saw 6,000 GSM8K training questions with step-by-step solutions. The other saw general text. We matched sequence lengths, supervised positions and optimizer updates. Each learned to match the dense model's predictions at solution positions or the corresponding control positions. We recalibrated each planner separately.}
-\tabstart{Layer-2 adaptation, means over three seeds. GSM8K accuracy (\%) and text PPL each have their own retention (\%) in parentheses.}
+\tabstart{Layer-2 adaptation, means over three seeds. GSM8K accuracy (\%) and text PPL each have their own retention (\%) in~parentheses.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
 Model & Training & GSM8K & Text PPL\\\midrule
 Qwen & General & 53.75 (48.52) & 6.37 (51.71)\\
@@ -287,17 +293,17 @@ SmolLM3 & General & 32.55 (46.95) & 7.49 (50.41)\\
 \lead{SVAMP.}Only one Qwen pair reached testing. It favored general text by 0.70 points (math and general retention 51.55\% and 50.41\%). SmolLM3 gained 1.57 points [$-0.10$, 3.23] at 40.46\% and 45.85\% retention. Every available pair exceeded the retention tolerance.
 \lead{MATH-500.}Qwen gained 2.60 points [0.13, 5.07] at 47.60\% versus 48.89\% retention. The interval excludes zero. Yet one seed favors general text, and only one pair meets the retention tolerance. On SmolLM3, the math planner gained 7.60 points [4.20, 11.00] on the second seed while retaining 47.24\% versus 45.60\%. The more closely matched pair showed a gain of 2.80 points [$-0.80$, 6.40] at 45.23\% versus 44.83\%.
 \p{These are suggestive gains on particular comparisons. Neither benchmark met the criterion for consistent transfer. Even the math-trained planners trail the local selector on GSM8K. Its accuracy is 71.95\% on Qwen and 69.37\% on SmolLM3 at 49.14\% and 47.99\% retention, respectively (Table~\ref{tab:local}).}
-\p{That leaves a more direct question. Given two problems in the same subject, does NT tend to choose the same neurons?}
+\p{That leaves a more direct question. Given two problems in the same subject, does NT tend to choose the same~neurons?}
 }
 \clearpage
 \subsection{Do questions in the same subject use similar neurons?}\label{sec:subjects}
 \pair{
-\p{\noindent If NT can learn something about GSM8K by seeing other GSM8K problems, might it be picking up patterns in which neurons matter for a particular subject? We can ask a narrower question directly. Take two questions about the same subject. Does NT tend to select the same neurons for both?}
+\p{\noindent If NT can learn something about GSM8K by seeing other GSM8K problems, might it be picking up patterns in which neurons matter for a particular subject? We can ask a narrower question directly. Take two questions about the same subject. Does NT tend to select the same neurons for~both?}
 \p{We used the frozen Mistral NT-50 on MMLU. This is a separate test of the general-text planner. We recorded masks at the final prompt token, where the model scores the four answer letters. All 14,042 prompts end on the same token.}
 \lead{A problem with that test.}Two college physics questions share a subject heading and five examples. Could that alone make the masks look similar? We removed both and kept the question, choices and answer cue. We calibrated each format separately and reused the same test questions.
 }{
 \lead{What we correlated.}We excluded all occurrences of repeated normalized question stems or repeated document hashes, leaving 13,711 questions across 57 subjects. Within each subject, we used a fixed hash to split the questions into two groups. We compare only questions from opposite halves.
-\p{For each layer, we compute the Pearson correlation between two binary keep masks across neuron indices. We average over question pairs, then over the 30 routed MLPs. We weight subjects equally. The gap is the average within-subject correlation minus the average across subjects (Appendix~\ref{app:subjects}).}
+\p{For each layer, we compute the Pearson correlation between two binary keep masks across neuron indices. We average over question pairs, then over the 30 routed MLPs. We weight subjects equally. The gap is the average within-subject correlation minus the average across subjects (\mbox{Appendix~\ref{app:subjects}}).}
 \p{We also record activations after the GELU in each of NT's two feed-forward blocks. We correlate these vectors at each planner step and average across steps. These continuous activations and the binary masks NT assigns to Mistral are different measurements.}
 }
 \tabstart{Subject similarity at the answer cue. Kept is Mistral retention (\%) on the included questions. We estimate intervals by resampling subject-level gaps. The first row is the primary comparison. Other rows are descriptive. One seed. Question-only prompts include the choices.}
@@ -318,11 +324,11 @@ Five-shot & NT block 2 & 51.10 & 0.98238 & 0.96096 & $+0.02142$ & $[0.01959, 0.0
 \lead{How many neurons did we keep?}We fit one threshold shift on 758 question-only validation prompts, using retention alone. We froze it and checked it on 728 others. NT kept 50.31\% of neurons on the test questions used for correlation. Because the thresholds also differ, we cannot isolate the effect of the examples.}
 \clearpage
 \subsection{How do math training and commit depth interact?}\label{sec:interaction}
-\panel{specialization}{Qwen on GSM8K. Left, the same three adaptation seeds at each depth, with small points for individual seeds and lines for means. Right, the paired mean advantage of worked solutions with 95\% question intervals. Table~\ref{tab:adaptdepth} gives actual retention.}
+\panel{specialization}{Qwen on GSM8K. Left, the same three adaptation seeds at each depth, with small points for individual seeds and lines for means. Seed markers are offset horizontally for visibility. Right, the paired mean advantage of worked solutions with 95\% question intervals. Table~\ref{tab:adaptdepth} gives actual retention.}
 \pair{
 \p{\noindent If we give NT a later hidden state, how much does math training still help?}
 \p{We repeat the Qwen comparison at layers 4, 8 and 16. At each depth, the math and general planners predict masks for exactly the same layers. Both start from the same general-text checkpoint and use previous-token history. We run three adaptation seeds and reuse the layer-2 pairs from Section~7.1.}
-\tabstart{GSM8K accuracy (retention over layers 3--28), both in percent. Means across three adaptations. Gaps in pp use unrounded means.}
+\tabstart{GSM8K accuracy (retention over layers 3--28), both in percent. Means across three adaptations. Gaps in pp use \mbox{unrounded} means.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
 Depth & Masks & Math & General & Gap\\\midrule
 2 & 26 & 66.87 (49.08)&53.75 (48.52)&$+13.12$\\
@@ -330,16 +336,16 @@ Depth & Masks & Math & General & Gap\\\midrule
 8 & 20 & 69.60 (50.36)&59.57 (50.29)&$+10.03$\\
 16 & 12 & 71.82 (49.81)&70.61 (49.64)&$+1.21$\\\bottomrule
 \end{tabular*}\label{tab:adaptdepth}\tabend
-\smallnote{The retention target was 49.43\% at layer 2 and 50\% at later depths. Two layer-4 pairs exceeded our retention tolerance. Between layers 2 and 16, two seeds in each arm also exceeded it.}
-\p{The math planner wins all twelve pairs. What is interesting is how much the general planner catches up. The math advantage falls from 13.12 points at layer 2 to 1.21 at layer 16 [$-0.13$, 2.58]. Using unrounded means, the change is $-11.90$ points [$-14.15,-9.63$] and repeats across seeds (SD 0.39 points). Having fewer masks to predict at later depths may also help explain why the gap shrinks.}
-\p{Why does the general planner catch up? We think that by layer 16, the hidden state tells NT much of what it had to learn from worked solutions at layer 2. In Section~6.2, we saw the same pattern with history. Together, these results suggest that the three sources provide partly redundant information about neuron importance.}
+\smallnote{The retention target was 49.43\% at layer 2 and 50\% at later depths. Two layer-4 pairs exceeded our retention tolerance. Between layers 2 and 16, two seeds in each arm also exceeded~it.}
+\p{The math planner wins all twelve pairs. What is \mbox{interesting} is how much the general planner catches up. The math advantage falls from 13.12 points at layer 2 to 1.21 at layer 16 [$-0.13$, 2.58]. Using unrounded means, the change is $-11.90$ points [$-14.15,-9.63$] and repeats across seeds (SD 0.39 points). Having fewer masks to predict at later depths may also help explain why the~gap~shrinks.}
+\p{Why does the general planner catch up? We think that by layer 16, the hidden state tells NT much of what it had to learn from worked solutions at layer 2. In \mbox{Section~6.2}, we saw the same pattern with history. Together, these results suggest that the three sources provide partly redundant information about neuron importance.}
 }{
 \section{Conclusion}
 \p{Three findings stand out.}
-\lead{First, we can predict neuron importance early.}After just two layers, NT can choose which neurons to keep in Qwen's next 26 layers. Keeping 51.62\% of neurons raises text perplexity by only 8.60\%. Yet on GSM8K, NT trails local selection by 16.8 points at 49.43\% versus 49.14\% retention.
-\lead{Second, we see patterns in neuron selection by subject.}On GSM8K, worked solutions helped NT far more than the same number of general-text tokens. On MMLU, NT chose more similar sets of Mistral neurons for questions in the same subject, even without subject labels or examples (50.31\% kept). Vocabulary and question style may contribute. The association is between the subject and the set of neurons NT chooses. Individual neurons need not specialize in a subject.
-\lead{Third, different sources of information can compensate for one another.}At layer 2, NT relies heavily on the previous token's path and benefits greatly from math training. By layer 16, history adds no clear benefit and the math advantage nearly disappears. This suggests that the three sources are partly redundant. Much of what NT infers from the previous token or learns from similar problems may be available directly in the current token's later hidden state.
-\lead{Practical implication.}If NT can predict which neurons to keep cheaply enough, we could fetch their weights while earlier layers run. We have yet to demonstrate a speedup.}
+\finding{First, we can predict neuron importance early.}After just two layers, NT can choose which neurons to keep in Qwen's next 26 layers. Keeping 51.62\% of neurons raises text perplexity by only 8.60\%. Yet on GSM8K, NT trails local selection by 16.8 points at 49.43\% versus 49.14\% retention.
+\finding{Second, we see patterns in neuron selection~by~subject.}On GSM8K, worked solutions helped NT far more than the same number of general-text tokens. On MMLU, NT chose more similar sets of Mistral neurons for questions in the same subject, even without subject labels or examples (50.31\% kept). Vocabulary and question style may contribute. The association is between the subject and the set of neurons NT chooses. Individual neurons need not specialize in a subject.
+\finding{Third, different sources of information can~compensate for one another.}At layer 2, NT relies heavily on the previous token's path and benefits greatly from math training. By layer 16, history adds no clear benefit and the math advantage nearly disappears. This suggests that the three sources are partly redundant. Much of what NT infers from the previous token or learns from similar problems may be available directly in the current token's later hidden state.
+\finding{Practical implication.}If NT can predict which neurons to keep cheaply enough, we could fetch their weights while earlier layers run. We have yet to demonstrate a~speedup.}
 \clearpage
 \appendix
 \section{What Went into the Comparisons?}\label{app:details}
@@ -392,7 +398,7 @@ MATH-500 & Qwen3-1.7B & 1 & 26.20 (48.42) & 20.40 (47.42) & $+5.80$ & $[1.80, 9.
 \subsection{Missing outcomes and uncertainty}
 \p{Two Qwen math planners retained 61.49\% and 61.42\% on SVAMP confirmation. A post hoc check showed that each fit included a response that repeated a digit until the length limit. A single example accounted for 512 of 986 predictions in one fit and 512 of 1,023 in the other. We did not refit. On MATH-500, the third SmolLM3 math planner kept 44.88\% on confirmation. We did not run its general-text control.}
 \p{We use 2,000 paired resamples for the original and fixed-layer depth comparisons and 10,000 for the adaptation and transfer contrasts. The interaction reuses the historical layer-2 scores with shared question draws across depths. Intervals are marginal, conditional on the chosen checkpoints.}
-\lead{Implementation cost.}In a supplementary Mistral CPU weight-streaming test, NT-30 and NT-20 retained 44.06\% and 30.75\% and moved 52.44\% and 64.92\% fewer weight bytes. Decoding ran at only $0.40\times$ and $0.61\times$ dense speed, respectively. This single-seed timing test used a separate protocol.}
+\lead{Implementation cost.}In a supplementary Mistral CPU weight-streaming test, NT-30 and NT-20 retained 44.06\% and 30.75\% and moved 52.44\% and 64.92\% fewer weight bytes. Decoding ran at only $0.40\times$ and $0.61\times$ dense speed, respectively. This single-seed timing test used a separate~protocol.}
 \clearpage
 \section{Which Subject Pairs Receive Similar Masks?}\label{app:subjects}
 \vspace{-5pt}
@@ -402,7 +408,7 @@ MATH-500 & Qwen3-1.7B & 1 & 26.20 (48.42) & 20.40 (47.42) & $+5.80$ & $[1.80, 9.
 \p{No mask was constant in either condition. We computed correlations on distinct questions only.}
 }{
 \lead{Uncertainty.}Holding the first half fixed, we randomly permute the second half's subject names 9,999 times. The one-sided $p$-value includes the observed assignment. We also resample the 57 subject gaps 5,000 times for percentile intervals. These intervals condition on the split, shared comparison pool and model. Neither analysis represents variability across training seeds.
-\p{For college physics and college mathematics, $r=0.78893$ without demonstrations (50.31\% kept overall). One pair cannot establish a general ordering of subject relatedness.}
+\p{For college physics and college mathematics, $r=0.78893$ without demonstrations (50.31\% kept overall). One pair cannot establish a general ordering of subject \mbox{relatedness.}}
 }
 \clearpage
 \section{Implementation and Reproducibility}
@@ -419,7 +425,7 @@ Prompt & NT & GRIFFIN & NeuroPrefetcher\\\midrule
 1,024 & 14.1 (40.3) & 106.5 (40.0) & 475.1 (40.0)\\\bottomrule
 \end{tabular*}\label{tab:cont}\tabend
 }{
-\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.1.0) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
+\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.1.1) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
 \lead{AI assistance.}The author used Claude (Anthropic) and Codex (OpenAI) to assist with experiment code, execution, verification, writing, editing and figures. The author designed the study and is responsible for the manuscript.
 }
 \vspace{10pt}

@@ -48,20 +48,20 @@ def planner():
     def arrow(p,q,c='black'):
         ax.add_patch(FancyArrowPatch(p,q,shrinkA=0,shrinkB=0,arrowstyle='-|>',mutation_scale=5.6,lw=.45,color=c))
     for i,y in [(1,13),(2,29),(3,48),(4,64),('L',92)]:
-        w=58 if i in (1,2) else 68
-        box(36-w/2,y,w,11.5,rf'Layer ${i}$ ('+('dense' if w==58 else 'MLP masked')+')')
-    ax.text(36,1,r'token $t$',ha='center',va='bottom',fontsize=6.7)
-    arrow((36,8),(36,13))
-    arrow((36,24.5),(36,29))
-    ax.text(36,83.6,r'$\vdots$',ha='center',va='center')
-    box(99,25,71,19,'context $c_t$'+'\n'+r'$h_t^{(2)}$ + previous path $b_{t-1}$','#fff2e5',6.25)
-    arrow((65,34.75),(99,34.75))
-    arrow((170,34.75),(194,53.75))
+        w=60 if i in (1,2) else 76
+        box(40-w/2,y,w,11.5,rf'Layer ${i}$ ('+('dense' if w==60 else 'MLP masked')+')')
+    ax.text(40,1,r'token $t$',ha='center',va='bottom',fontsize=6.7)
+    arrow((40,8),(40,13))
+    arrow((40,24.5),(40,29))
+    ax.text(40,83.6,r'$\vdots$',ha='center',va='center')
+    box(98,25,73,19,'context $c_t$'+'\n'+r'$h_t^{(2)}$ + previous path $b_{t-1}$','#fff2e5',6.25)
+    arrow((70,34.75),(98,34.75))
+    arrow((171,34.75),(194,53.75))
     ax.add_patch(FancyBboxPatch((190,44),34,64,boxstyle='round,pad=0,rounding_size=2.5',ls=(0,(4,3)),ec='black',fc='none',lw=.48))
     ax.text(207,109,'causal transformer\n over layer positions',ha='center',va='bottom',fontsize=5.9,linespacing=1)
     for i,y in [(3,48),(4,64),('L',92)]:
         box(194,y,26,11.5,rf'$u_{i}$','#ebebff',7)
-        arrow((194,y+5.75),(70,y+5.75),'#000099')
+        arrow((194,y+5.75),(78,y+5.75),'#000099')
         ax.text(132,y+8.5,rf'mask $m_{i}$',ha='center',fontsize=6.5)
     arrow((207,59.5),(207,64))
     arrow((207,75.5),(207,79))
@@ -152,11 +152,14 @@ def adapt():
     x=[2,4,8,16]
     ax=axs[0]
     ax.set_title('GSM8K accuracy by training data')
-    for arm,c,mk,label,j in [('math',blue,'o','Worked solutions',-.18),('general',orange,'s','General text',.18)]:
+    for arm,c,mk,label,side in [('math',blue,'o','Worked solutions',-1),('general',orange,'s','General text',1)]:
         ys=np.array([[A['arms'][f'd{i:02}-{arm}-{s}']['accuracy_pct']['mean'] for s in (20261203,20261216,20261217)] for i in x])
-        for i in range(3):
-            ax.scatter(np.array(x)+j,ys[:,i],color=c,alpha=.65,s=9,marker=mk)
-        ax.plot(x,ys.mean(1),color=c,marker=mk,lw=1.15,ms=4.5,label=label)
+        ax.plot(x,ys.mean(1),color=c,marker=mk,lw=1.05,ms=4.0,label=label)
+        # Displace markers in display points, leaving all measured coordinates unchanged.
+        for i,offset in enumerate((4.3,7.7,11.1)):
+            shift=mpl.transforms.ScaledTranslation(side*offset/72,0,fig.dpi_scale_trans)
+            ax.scatter(x,ys[:,i],transform=ax.transData+shift,marker=mk,s=7.9,
+                       color=c,edgecolor='white',linewidth=.4,zorder=4)
     ax.legend(loc='lower right',handlelength=1.6,labelspacing=.35)
     ax.set(ylim=(50,76),yticks=range(50,76,5),ylabel='Accuracy (%)')
     ax=axs[1]
@@ -169,7 +172,7 @@ def adapt():
     ax.set(ylim=(-2,18),yticks=[0,4,8,12,16],ylabel='Accuracy difference (pp)')
     for ax in axs:
         grid(ax)
-        ax.set(xlim=(1,17),xticks=x,xlabel='Commit depth $d$')
+        ax.set(xlim=(.7,17.3),xticks=x,xlabel='Commit depth $d$')
     save('specialization')
 
 def transfer():
@@ -217,7 +220,7 @@ def timeline():
         ax.text(2,y,lab,size=8.2,va='center')
         ax.plot([37,x,x],[y,y,h],color=c,lw=.85)
         ax.plot(x,h,marker='o',ms=3,color=c)
-        ax.add_patch(FancyArrowPatch((x,y),(188,y),color=c,lw=.85,arrowstyle='-|>',mutation_scale=7.5))
+        ax.add_patch(FancyArrowPatch((x,y),(188,y),shrinkA=0,shrinkB=0,color=c,lw=.85,arrowstyle='-|>',mutation_scale=7.5))
         ax.plot([188,188],[y,h],lw=.85,color=c)
     save('fixed-logic')
 
