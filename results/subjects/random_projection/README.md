@@ -1,6 +1,6 @@
 # Does a random projection reproduce the MMLU subject gap?
 
-**Follow-up to Section 7.3 and Table 11.** This control was run after the analysis in preprint v1.1.2. It reuses the question-only MMLU test set. The reference is a single trained Mistral NT-50 checkpoint.
+**Section 7.3, Table 11, Figure 7 and Appendix B.** This control was run after the analysis in preprint v1.1.2 and incorporated in v1.2.0. It reuses the question-only MMLU test set. The reference is a single trained Mistral NT-50 checkpoint.
 
 A subject gap appears even without training a neuron selector. Across ten draws of the random selector, the mean gap was **0.04431** at 50.00% retention. NT’s gap was **0.08257** at 50.31% retention. The paired difference was **+0.03827** in Pearson correlation units (95% subject bootstrap interval **[0.02865, 0.04807]**). All calculations use unrounded values.
 

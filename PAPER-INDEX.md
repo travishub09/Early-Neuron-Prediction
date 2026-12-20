@@ -16,7 +16,7 @@ The numbers below follow the December 2026 revised preprint. Tables give retenti
 | 8 | 5 | Original [Qwen depth sweep](results/base/commit-depth/comparison.json). Retention covers layers 3–28. |
 | 9 | 6 | [Fixed-target arms and paired contrasts](results/fixed-targets/analysis.json). Use `suffix_pct` for retention over layers 17–28. |
 | 10 | 7 | [GSM8K adaptation means](results/transfer/GSM8K.md) and [held-out text](results/transfer/estimates/). Text retention and generated-answer retention are separate. |
-| 11 | 8 | [MMLU subject correlations](results/subjects/). Mask and hidden-block results use separate representation matrices. |
+| 11 | 8 | [MMLU subject correlations](results/subjects/). The [random projection comparison](results/subjects/random_projection/) uses question-only prompts and ten draws. Mask and hidden-block results use separate representation matrices. |
 | 12 | 9 | [Adaptation by depth](results/depth-adaptation/analysis.json). Use the three individual arms per condition and the paired contrasts at each depth. |
 | 13 | 10 | [Seed pairs](results/transfer/GSM8K.md), [transfer](results/transfer/TRANSFER.md) and [calibration diagnostics](results/transfer/estimates/calibration.json). Withheld or absent runs contribute no scores. |
 | 14 | 12 | Mistral continuation perplexity. Ledger 174–209. Compare within a row. The long prompts use WikiText-2 and the short prompts use the mixed text set. |
@@ -31,7 +31,7 @@ The CPU-streaming comparison in Appendix A uses ledger entries 600–612 and [th
 | 4 | Tables 8 and 9 | [Depth](paper/source/figures/depth.pdf) |
 | 5 | Fixed-target design, Section 6.2 | [Layer diagram](paper/source/figures/fixed-logic.pdf) |
 | 6 | Table 13 | [Transfer](paper/source/figures/transfer.pdf) |
-| 7 | Table 11 and the [cross-half matrices](results/subjects/) | [Subject gaps](paper/source/figures/subjects.pdf) |
+| 7 | Table 11, the [trained matrices](results/subjects/) and [random projection grids](results/subjects/random_projection/grids/) | [Subject gaps](paper/source/figures/subjects.pdf) |
 | 8 | Table 12 | [Adaptation by depth](paper/source/figures/specialization.pdf) |
 | 9 | [Question-only MMLU](results/subjects/question-only/summary.json) | [Subject matrix](paper/source/figures/subject-matrix.pdf) |
 

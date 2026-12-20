@@ -2,7 +2,7 @@
 
 [Question-only estimates](question-only/summary.json) · [Five-shot estimates](five-shot/summary.json) · [Protocol](protocol.json) · [Statistics](stats.py) · [Interactive chart](../../paper/MMLU-neuron-similarity.html)
 
-**New comparison.** [Random projection of the same layer-2 state](random_projection/) tests how much subject separation an untrained selector can produce. This supplement is separate from the two prompt conditions in Table 11.
+**Section 7.3 control.** [Random projection of the same layer-2 state](random_projection/) tests how much subject separation an untrained selector can produce. The question-only comparison appears in Table 11 and Figure 7. Figure 9 shows the trained question-only matrix.
 
 The question-only condition removes both the subject heading and the demonstrations. We fitted a threshold shift on 758 validation prompts and checked it on 728 separate prompts. The standard five-shot condition uses its own calibration. The same frozen Mistral planner scores the final prompt token in both conditions. This is a single-seed analysis.
 

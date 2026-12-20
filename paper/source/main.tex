@@ -53,7 +53,7 @@
 \expandafter\def\csname widthtransfer\endcsname{0.925}
 \expandafter\def\csname widthsubjects\endcsname{0.955}
 \expandafter\def\csname widthspecialization\endcsname{0.97}
-\expandafter\def\csname widthsubject-matrix\endcsname{0.98}
+\expandafter\def\csname widthsubject-matrix\endcsname{0.88}
 \begin{document}
 \maketitle
 \section*{Abstract}
@@ -300,30 +300,33 @@ SmolLM3 & General & 32.55 (46.95) & 7.49 (50.41)\\
 \clearpage
 \subsection{Do questions in the same subject use similar neurons?}\label{sec:subjects}
 \pair{
-\p{\noindent If NT can learn something about GSM8K by seeing other GSM8K problems, might it be picking up patterns in which neurons matter for a particular subject? We can ask a narrower question directly. Take two questions about the same subject. Does NT tend to select the same neurons for~both?}
-\p{We used the frozen Mistral NT-50 on MMLU. This is a separate test of the general-text planner. We recorded masks at the final prompt token, where the model scores the four answer letters. All 14,042 prompts end on the same token.}
-\lead{A problem with that test.}Two college physics questions share a subject heading and five examples. Could that alone make the masks look similar? We removed both and kept the question, choices and answer cue. We calibrated each format separately and reused the same test questions.
+\p{\noindent If NT can learn something about GSM8K by seeing other GSM8K problems, might it be picking up patterns in which neurons matter for a particular subject? Take two questions about the same subject. Does NT tend to select the same neurons for both?}
+\p{We ran the general-text NT-50 for Mistral on MMLU. We recorded its masks at the final prompt token, where Mistral scores the four answer letters. All 14,042 prompts end on the same token.}
+\lead{A problem with that test.}Two college physics questions share a subject heading and five examples. Could that alone make the masks look similar? We removed both, kept the question, choices and answer cue, and calibrated each format separately.
 }{
-\lead{What we correlated.}We excluded all occurrences of repeated normalized question stems or repeated document hashes, leaving 13,711 questions across 57 subjects. Within each subject, we used a fixed hash to split the questions into two groups. We compare only questions from opposite halves.
-\p{For each layer, we compute the Pearson correlation between two binary keep masks across neuron indices. We average over question pairs, then over the 30 routed MLPs. We weight subjects equally. The gap is the average within-subject correlation minus the average across subjects (\mbox{Appendix~\ref{app:subjects}}).}
-\p{We also record activations after the GELU in each of NT's two feed-forward blocks. We correlate these vectors at each planner step and average across steps. These continuous activations and the binary masks NT assigns to Mistral are different measurements.}
+\lead{What we correlated.}After excluding repeated questions, we split the remaining 13,711 questions into two groups within each of the 57 subjects. We compared only questions from opposite halves.
+\p{For each layer, we correlated the two binary masks across neurons using Pearson's $r$. We averaged over question pairs and the 30 routed MLPs, weighting subjects equally. We call the difference between the within-subject and across-subject means the \emph{subject gap} (\mbox{Appendix~\ref{app:subjects}}).}
+\p{Even without a heading or examples, the mean correlation was $0.73365$ within subjects and $0.65108$ across subjects. All 57 subjects showed a positive gap. We saw the same pattern inside both NT blocks. How much of the gap could we get from the input alone?}
 }
-\tabstart{Subject similarity at the answer cue. Kept is Mistral retention (\%) on the included questions. We estimate intervals by resampling subject-level gaps. The first row is the primary comparison. Other rows are descriptive. One seed. Question-only prompts include the choices.}
+\tabstart{Subject similarity at the answer cue. Kept is the percentage of Mistral neurons selected. We used one NT checkpoint. The random row averages ten draws. Intervals resample subjects. Each $p$ tests association with subject labels.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
 Prompt & Feature & Kept & Within & Across & Gap & 95\% interval & $p$\\\midrule
-Question only & Mistral mask & 50.31 & 0.73365 & 0.65108 & $+0.08257$ & $[0.07099, 0.09438]$ & 0.0001\\
+Question only & NT mask & 50.31 & 0.73365 & 0.65108 & $+0.08257$ & $[0.07099, 0.09438]$ & 0.0001\\
+Question only & Random mask & 50.00 & 0.85330 & 0.80899 & $+0.04431$ & $[0.03911, 0.05092]$ & 0.0001\\
 Question only & NT block 1 & 50.31 & 0.85862 & 0.77518 & $+0.08344$ & $[0.07172, 0.09514]$ & 0.0001\\
 Question only & NT block 2 & 50.31 & 0.92092 & 0.86877 & $+0.05215$ & $[0.04519, 0.05909]$ & 0.0001\\
 \midrule
-Five-shot & Mistral mask & 51.10 & 0.88427 & 0.83411 & $+0.05016$ & $[0.04496, 0.05590]$ & 0.0001\\
+Five-shot & NT mask & 51.10 & 0.88427 & 0.83411 & $+0.05016$ & $[0.04496, 0.05590]$ & 0.0001\\
 Five-shot & NT block 1 & 51.10 & 0.97611 & 0.95236 & $+0.02375$ & $[0.02151, 0.02619]$ & 0.0001\\
 Five-shot & NT block 2 & 51.10 & 0.98238 & 0.96096 & $+0.02142$ & $[0.01959, 0.02352]$ & 0.0001\\
 \bottomrule\end{tabular*}\label{tab:subject}\tabend\vspace{3pt}
-\panel{subjects}{Subject differences in NT's Mistral masks. On the left, each point compares the same layer across questions. On the right, subjects are ranked separately by their own gap under each prompt. A rank need not denote the same subject in both curves.}
+\panel{subjects}{Subject gap by Mistral layer (left) and by subject (right). The dashed line averages ten random draws on the same prompts as the blue curve. We rank subjects separately for each curve, so the same rank can represent different subjects.}
 \pair{
-\lead{What changed?}Even without a subject heading or examples, two questions from the same subject tended to receive more similar masks. The mean correlation was $0.73365$ within subjects and $0.65108$ across them. All 57 subjects showed a positive gap. We also saw the pattern inside both NT blocks.
+\lead{Does this result come for free?}Two college physics questions may already look more alike to Mistral at layer 2 than a physics question and a law question. Would we see the same pattern if the planner had learned nothing?
+\p{We projected the layer-2 hidden state through a different random matrix for each layer and kept the highest-scoring half of the neurons. In all ten draws, even this untrained selector showed a positive gap in all 57 subjects.}
 }{
-\lead{How many neurons did we keep?}We fit one threshold shift on 758 question-only validation prompts, using retention alone. We froze it and checked it on 728 others. NT kept 50.31\% of neurons on the test questions used for correlation. Because the thresholds also differ, we cannot isolate the effect of the examples.}
+\lead{How much larger was NT's gap?}Interestingly, the random masks were more similar both within and across subjects. But the subject gap was 1.86 times as large for NT ($0.08257$ vs.\ $0.04431$). NT had the larger gap in 46~of~57~subjects.
+\p{The paired difference, calculated before rounding, was $+0.03827$ (95\% interval \mbox{[0.02865, 0.04807]}). NT also uses previous-token history and a different selection rule. We cannot attribute the entire difference to training.}}
 \clearpage
 \subsection{How do math training and commit depth interact?}\label{sec:interaction}
 \panel{specialization}{Qwen on GSM8K. Left, the same three adaptation seeds at each depth, with small points for individual seeds and lines for means. Seed markers are offset horizontally for visibility. Right, the paired mean advantage of worked solutions with 95\% question intervals. Table~\ref{tab:adaptdepth} gives actual retention.}
@@ -345,7 +348,7 @@ Depth & Masks & Math & General & Gap\\\midrule
 \section{Conclusion}
 \p{Three findings stand out.}
 \finding{First, we can predict neuron importance early.}After just two layers, NT can choose which neurons to keep in Qwen's next 26 layers. Keeping 51.62\% of neurons raises text perplexity by only 8.60\%. Yet on GSM8K, NT trails local selection by 16.8 points at 49.43\% versus 49.14\% retention.
-\finding{Second, we see patterns in neuron selection~by~subject.}On GSM8K, worked solutions helped NT far more than the same number of general-text tokens. On MMLU, NT chose more similar sets of Mistral neurons for questions in the same subject, even without subject labels or examples (50.31\% kept). Vocabulary and question style may contribute. The association is between the subject and the set of neurons NT chooses. Individual neurons need not specialize in a subject.
+\finding{Second, we see patterns in neuron selection~by~subject.}On GSM8K, worked solutions helped NT far more than the same number of general-text tokens. On MMLU without subject labels or examples, even random projections produced more similar masks within subjects than across them. NT distinguished subjects more sharply (0.08257 vs.\ 0.04431 at 50.31\% vs.\ 50.00\% retention). Shared vocabulary and question style may contribute. This pattern concerns which neurons NT selects together. Individual neurons need not specialize in a subject.
 \finding{Third, different sources of information can~compensate for one another.}At layer 2, NT relies heavily on the previous token's path and benefits greatly from math training. By layer 16, history adds no clear benefit and the math advantage nearly disappears. This suggests that the three sources are partly redundant. Much of what NT infers from the previous token or learns from similar problems may be available directly in the current token's later hidden state.
 \finding{Practical implication.}If NT can predict which neurons to keep cheaply enough, we could fetch their weights while earlier layers run. We have yet to demonstrate a~speedup.}
 \clearpage
@@ -406,11 +409,11 @@ MATH-500 & Qwen3-1.7B & 1 & 26.20 (48.42) & 20.40 (47.42) & $+5.80$ & $[1.80, 9.
 \vspace{-5pt}
 \panel{subject-matrix}{Question-only MMLU, Mistral NT-50, 50.31\% retention. The two axes use the same alphabetical order. Diagonal entries compare distinct questions within subjects. Each off-diagonal entry averages both directions across the two halves of a subject pair. HS denotes high school, CS denotes computer science, and prof. denotes professional.}
 \pair{
-\lead{Computing the matrix.}For each question and layer, subtract the mean mask value and scale the resulting vector to unit length. Average these vectors within each subject and half. The dot product of the two means gives the mean correlation across all cross-half pairs. We average the layer matrices. A constant vector contributes zero by convention.
-\p{No mask was constant in either condition. We computed correlations on distinct questions only.}
+\lead{Computing the matrix.}We excluded every question whose normalized stem or document hash appeared more than once. A fixed hash split each subject into two halves. We centered each mask and scaled it to unit length. No mask was constant. The dot product of the mean vectors for two halves gives the mean correlation across their question pairs. We averaged the layer matrices. For college physics and college mathematics, $r=0.78893$ (50.31\% kept). One pair cannot establish a general ordering of subject relatedness.
+\lead{What we observed.}We also correlated the post-GELU vectors inside each NT block at each planner step. For question-only prompts, we fit a threshold shift on 758 validation questions and checked it on 728 others. The two formats use different thresholds, so we cannot isolate the effect of the examples.
 }{
-\lead{Uncertainty.}Holding the first half fixed, we randomly permute the second half's subject names 9,999 times. The one-sided $p$-value includes the observed assignment. We also resample the 57 subject gaps 5,000 times for percentile intervals. These intervals condition on the split, shared comparison pool and model. Neither analysis represents variability across training seeds.
-\p{For college physics and college mathematics, $r=0.78893$ without demonstrations (50.31\% kept overall). One pair cannot establish a general ordering of subject \mbox{relatedness.}}
+\lead{Random projections.}In a follow-up, we replayed the question-only prompts and reproduced NT's masks bit for bit. For each layer in each draw, we generated one \mbox{$4{,}096\times14{,}336$} matrix with independent standard normal entries. All questions shared that matrix. We kept the 7,168 largest signed scores. The control used no explicit history. We never applied these masks to Mistral, so the test cannot tell us which neurons it needs to answer correctly.
+\lead{Uncertainty.}We shuffled the second half's subject labels 9,999 times and included the observed assignment in each one-sided test. For each subject, we subtracted its mean gap over ten random draws from its NT gap. We resampled the 57 subjects 5,000 times for paired percentile intervals conditional on the split, checkpoint and draws.
 }
 \clearpage
 \section{Implementation and Reproducibility}
@@ -427,7 +430,7 @@ Prompt & NT & GRIFFIN & NeuroPrefetcher\\\midrule
 1,024 & 14.1 (40.3) & 106.5 (40.0) & 475.1 (40.0)\\\bottomrule
 \end{tabular*}\label{tab:cont}\tabend
 }{
-\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.1.2) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
+\lead{Reproduction.}The \href{https://github.com/travishub09/Early-Neuron-Prediction}{\textit{Early-Neuron-Prediction} repository} (version 1.2.0) contains the paper, figure scripts and results indexed by table. Run \texttt{python verify.py} on a CPU to check the reported comparisons from saved observations and subject correlation matrices. These checks require no model weights. They do not repeat training or generation.
 \lead{AI assistance.}The author used Claude (Anthropic) and Codex (OpenAI) to assist with experiment code, execution, verification, writing, editing and figures. The author designed the study and is responsible for the manuscript.
 }
 \vspace{10pt}

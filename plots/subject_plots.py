@@ -27,22 +27,39 @@ def save(name):
  plt.savefig(dest/(name+'.pdf'),metadata={'Creator':'Matplotlib','CreationDate':None})
  plt.close()
 def plot(res):
- fig,axs=plt.subplots(1,2,figsize=(6.64,2.08),gridspec_kw={'width_ratios':[1.15,1]});fig.subplots_adjust(top=.76,bottom=.20,left=.085,right=.978,wspace=.34)
+ control_path = Path(__file__).resolve().parents[1]/'results/subjects/random_projection/comparison.json'
+ control = json.loads(control_path.read_text())
+ assert control['subjects'] == res[0]['subjects'] == res[1]['subjects']
+ assert np.isclose(control['nt']['gap'], res[0]['mask']['gap'], atol=1e-6)
+ fig,axs=plt.subplots(1,2,figsize=(6.64,2.06),gridspec_kw={'width_ratios':[1.15,1]})
+ fig.subplots_adjust(top=.76,bottom=.20,left=.085,right=.978,wspace=.34)
  for ax in axs:
-  ax.grid(lw=.55,c=line);ax.axhline(0,lw=.8,color=grey)
- ax=axs[0]
- ax.set_title('Same subject minus different subjects')
- for v,c,label,m,ls in zip(res,[blue,orange],['Question and choices only','Subject header and five demonstrations'],['o','s'],['-','-']):
-  ax.plot(range(3,33),v['mask']['layer_gap'],marker=m,markersize=3.2,lw=1.2,label=label,ls=ls,color=c)
- ax.set_xticks([3,8,12,16,20,24,28,32]);ax.set_xlabel('Mistral MLP layer',labelpad=2)
- ax.set_ylabel('Difference in r',labelpad=1);ax.yaxis.set_major_locator(MaxNLocator(5))
- ax=axs[1];ax.set_title('Average gap by subject')
- for v,c,label,m in zip(res,[blue,orange],['Question only','Five-shot'],['o','s']):
-  values=np.sort(v['mask']['per_subject_gap'])
-  ax.plot(range(1,58),values,marker=m,color=c,ms=2.65,lw=.85)
- ax.set_xticks([1,15,29,43,57]);ax.set_xlabel('Subject rank within each condition',labelpad=2)
- ax.yaxis.set_major_locator(MaxNLocator(5))
- fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',ncol=2,handlelength=2,columnspacing=2,bbox_to_anchor=(.5,1.01))
+  ax.grid(lw=.55,c=line)
+  ax.axhline(0,lw=.8,color=grey)
+ # The control uses the same question-only prompts as the trained reference.
+ # Sort each set of subject gaps independently, as in the original figure.
+ series=[
+    (control['nt'], blue, 'NT · question only', 'o', '-'),
+    (res[1]['mask'], orange, 'NT · five examples', 's', '-'),
+    (control['random_mean'], '#00775c', 'Random · question only', '^', '--'),
+ ]
+ for v,c,label,marker,ls in series:
+  axs[0].plot(range(3,33),v['layer_gap'],marker=marker,markersize=3.2,lw=1.1,
+              label=label,ls=ls,color=c,markevery=3 if ls=='--' else 1)
+  values=np.sort(v['per_subject_gap'])
+  axs[1].plot(range(1,58),values,marker=marker,color=c,ms=2.65,lw=.95,ls=ls,
+              markevery=3 if ls=='--' else 1)
+ axs[0].set_title('Same subject minus different subjects')
+ axs[0].set_xticks([3,8,12,16,20,24,28,32])
+ axs[0].set_xlabel('Mistral MLP layer',labelpad=2)
+ axs[0].set_ylabel('Difference in r',labelpad=1)
+ axs[1].set_title('Average gap by subject')
+ axs[1].set_xticks([1,15,29,43,57])
+ axs[1].set_xlabel('Subject rank within each condition',labelpad=2)
+ for ax in axs:
+  ax.yaxis.set_major_locator(MaxNLocator(5))
+ fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',ncol=3,
+            handlelength=2,columnspacing=1.8,bbox_to_anchor=(.5,1.01))
  save('subjects')
  names=res[0]['subjects']
  assert names==res[1]['subjects']
