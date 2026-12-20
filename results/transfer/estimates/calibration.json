@@ -1,0 +1,368 @@
+{
+  "qwen-svamp-math-20261216": {
+    "target": 0.49434042232270653,
+    "fit_trials": [
+      {
+        "shift": 0.0,
+        "questions": 64,
+        "executions": 1021,
+        "kept_sum": 308.7308278083801,
+        "retention": 0.3023808303705976,
+        "longest_id": "mawps-1233",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.5,
+        "questions": 64,
+        "executions": 493,
+        "kept_sum": 379.7243332862854,
+        "retention": 0.7702319133596053,
+        "longest_id": "mawps-1233",
+        "longest_steps": 23
+      },
+      {
+        "shift": -0.25,
+        "questions": 64,
+        "executions": 982,
+        "kept_sum": 410.24422883987427,
+        "retention": 0.41776398048867036,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.375,
+        "questions": 64,
+        "executions": 486,
+        "kept_sum": 332.9126093387604,
+        "retention": 0.685005369009795,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.3125,
+        "questions": 64,
+        "executions": 489,
+        "kept_sum": 315.2828278541565,
+        "retention": 0.644750159210954,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.28125,
+        "questions": 64,
+        "executions": 488,
+        "kept_sum": 299.92637944221497,
+        "retention": 0.614603236561916,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.265625,
+        "questions": 64,
+        "executions": 978,
+        "kept_sum": 420.48934984207153,
+        "retention": 0.4299482104724658,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.2734375,
+        "questions": 64,
+        "executions": 485,
+        "kept_sum": 293.94917488098145,
+        "retention": 0.6060807729504772,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.26953125,
+        "questions": 64,
+        "executions": 986,
+        "kept_sum": 428.21385622024536,
+        "retention": 0.43429397182580665,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.271484375,
+        "questions": 64,
+        "executions": 978,
+        "kept_sum": 423.68981313705444,
+        "retention": 0.433220667829299,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.2724609375,
+        "questions": 64,
+        "executions": 980,
+        "kept_sum": 420.00375270843506,
+        "retention": 0.42857525786575007,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.27294921875,
+        "questions": 64,
+        "executions": 978,
+        "kept_sum": 424.42935037612915,
+        "retention": 0.4339768408753877,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      }
+    ],
+    "selected_shift": -0.26953125,
+    "confirmation": {
+      "questions": 64,
+      "executions": 452,
+      "kept_sum": 277.94004917144775,
+      "retention": 0.6149116132111676,
+      "frozen_sha256": "800e94248c49eb6cfc4a4ea5938a419408b411d83f5d3873b480db870acfd94f"
+    },
+    "longest_confirmation": 9
+  },
+  "qwen-svamp-math-20261217": {
+    "target": 0.49434042232270653,
+    "fit_trials": [
+      {
+        "shift": 0.0,
+        "questions": 64,
+        "executions": 1038,
+        "kept_sum": 292.2013051509857,
+        "retention": 0.28150414754430225,
+        "longest_id": "mawps-1233",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.5,
+        "questions": 64,
+        "executions": 492,
+        "kept_sum": 365.7894401550293,
+        "retention": 0.7434744718598156,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.25,
+        "questions": 64,
+        "executions": 1036,
+        "kept_sum": 400.5857849121094,
+        "retention": 0.3866658155522291,
+        "longest_id": "mawps-1233",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.375,
+        "questions": 64,
+        "executions": 510,
+        "kept_sum": 325.8723747730255,
+        "retention": 0.6389654407314226,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.3125,
+        "questions": 64,
+        "executions": 1028,
+        "kept_sum": 433.4005558490753,
+        "retention": 0.42159587144851685,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.34375,
+        "questions": 64,
+        "executions": 519,
+        "kept_sum": 315.1442470550537,
+        "retention": 0.607214348853668,
+        "longest_id": "mawps-818",
+        "longest_steps": 23
+      },
+      {
+        "shift": -0.328125,
+        "questions": 64,
+        "executions": 1017,
+        "kept_sum": 436.373384475708,
+        "retention": 0.4290790407824071,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.3359375,
+        "questions": 64,
+        "executions": 523,
+        "kept_sum": 315.0181827545166,
+        "retention": 0.6023292213279476,
+        "longest_id": "mawps-818",
+        "longest_steps": 23
+      },
+      {
+        "shift": -0.33203125,
+        "questions": 64,
+        "executions": 528,
+        "kept_sum": 315.19868063926697,
+        "retention": 0.5969671981804299,
+        "longest_id": "mawps-1233",
+        "longest_steps": 21
+      },
+      {
+        "shift": -0.330078125,
+        "questions": 64,
+        "executions": 1023,
+        "kept_sum": 446.62997555732727,
+        "retention": 0.436588441405012,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.3310546875,
+        "questions": 64,
+        "executions": 1025,
+        "kept_sum": 445.8575894832611,
+        "retention": 0.43498301413001084,
+        "longest_id": "mawps-818",
+        "longest_steps": 512
+      },
+      {
+        "shift": -0.33154296875,
+        "questions": 64,
+        "executions": 528,
+        "kept_sum": 318.2335774898529,
+        "retention": 0.6027151088822972,
+        "longest_id": "mawps-818",
+        "longest_steps": 23
+      }
+    ],
+    "selected_shift": -0.330078125,
+    "confirmation": {
+      "questions": 64,
+      "executions": 503,
+      "kept_sum": 308.9186866283417,
+      "retention": 0.6141524585056495,
+      "frozen_sha256": "8e9a383857dc1bbefded5f05042ecc9afa2c274a11dbb438f4fac0ab6fbf651f"
+    },
+    "longest_confirmation": 10
+  },
+  "smollm3-math500-math-20261217": {
+    "target": 0.47784243722414166,
+    "fit_trials": [
+      {
+        "shift": 0.0,
+        "questions": 64,
+        "executions": 13284,
+        "kept_sum": 7443.388779640198,
+        "retention": 0.5603273697410568,
+        "longest_id": "math-train-3429",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.5,
+        "questions": 64,
+        "executions": 31637,
+        "kept_sum": 3906.450309753418,
+        "retention": 0.12347726743222866,
+        "longest_id": "math-train-3252",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.25,
+        "questions": 64,
+        "executions": 17336,
+        "kept_sum": 4239.160862445831,
+        "retention": 0.24452935293296213,
+        "longest_id": "math-train-5125",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.125,
+        "questions": 64,
+        "executions": 14740,
+        "kept_sum": 5206.843241691589,
+        "retention": 0.3532458101554674,
+        "longest_id": "math-train-3429",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.0625,
+        "questions": 64,
+        "executions": 13492,
+        "kept_sum": 6286.474570274353,
+        "retention": 0.4659408961069043,
+        "longest_id": "math-train-50",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.03125,
+        "questions": 64,
+        "executions": 13887,
+        "kept_sum": 7002.225620269775,
+        "retention": 0.5042288197789138,
+        "longest_id": "math-train-1580",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.046875,
+        "questions": 64,
+        "executions": 13070,
+        "kept_sum": 6637.418775558472,
+        "retention": 0.5078361725752465,
+        "longest_id": "math-train-6159",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.0546875,
+        "questions": 64,
+        "executions": 12887,
+        "kept_sum": 6075.632648468018,
+        "retention": 0.4714543841443329,
+        "longest_id": "math-train-6159",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.05078125,
+        "questions": 64,
+        "executions": 13852,
+        "kept_sum": 6539.152678489685,
+        "retention": 0.47207281825654673,
+        "longest_id": "math-train-6159",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.048828125,
+        "questions": 64,
+        "executions": 13758,
+        "kept_sum": 6487.496469497681,
+        "retention": 0.4715435724304173,
+        "longest_id": "math-train-3516",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.0478515625,
+        "questions": 64,
+        "executions": 12385,
+        "kept_sum": 6254.39110660553,
+        "retention": 0.5049972633512742,
+        "longest_id": "math-train-1273",
+        "longest_steps": 512
+      },
+      {
+        "shift": 0.04833984375,
+        "questions": 64,
+        "executions": 12665,
+        "kept_sum": 6362.778357505798,
+        "retention": 0.5023907112124594,
+        "longest_id": "math-train-3516",
+        "longest_steps": 512
+      }
+    ],
+    "selected_shift": 0.05078125,
+    "confirmation": {
+      "questions": 64,
+      "executions": 15837,
+      "kept_sum": 7107.785027503967,
+      "retention": 0.44880880390881905,
+      "frozen_sha256": "895f2311a2c8803e0cb8ec359e2aee55c54a5e6f04cf50961c5642bf235cd01f"
+    },
+    "longest_confirmation": 512
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "model": "smollm3",
+  "withheld": {
+    "math-20261217": {
+      "reason": "Confirmation outside 45–55%, test withheld",
+      "confirmation_retention": 0.44880880390881905
+    }
+  },
+  "not_run": {
+    "general-20261217": "The paired math arm failed confirmation. The remaining control was never started."
+  },
+  "missing": [],
+  "meets_primary_rule": false,
+  "task": "math500",
+  "questions": 500,
+  "draws": 10000,
+  "bootstrap_seed": 20261202,
+  "arms": {
+    "dense": {
+      "accuracy_pct": 38.2,
+      "accuracy_ci95": [
+        34.0,
+        42.4
+      ],
+      "retention_pct": 100.0,
+      "retention_ci95": [
+        99.99999999999999,
+        100.00000000000001
+      ],
+      "correct": 191,
+      "parse_failures": 119,
+      "length_caps": 86
+    },
+    "general-20261203": {
+      "accuracy_pct": 12.4,
+      "accuracy_ci95": [
+        9.6,
+        15.4
+      ],
+      "retention_pct": 44.8316018342351,
+      "retention_ci95": [
+        43.97442582758695,
+        45.7340248194905
+      ],
+      "correct": 62,
+      "parse_failures": 218,
+      "length_caps": 191
+    },
+    "general-20261216": {
+      "accuracy_pct": 11.6,
+      "accuracy_ci95": [
+        8.8,
+        14.4
+      ],
+      "retention_pct": 45.60431363187055,
+      "retention_ci95": [
+        44.676472284755484,
+        46.63408735857351
+      ],
+      "correct": 58,
+      "parse_failures": 210,
+      "length_caps": 176
+    },
+    "math-20261203": {
+      "accuracy_pct": 15.2,
+      "accuracy_ci95": [
+        12.0,
+        18.4
+      ],
+      "retention_pct": 45.23453069593669,
+      "retention_ci95": [
+        43.98514064721666,
+        46.53933862096703
+      ],
+      "correct": 76,
+      "parse_failures": 214,
+      "length_caps": 164
+    },
+    "math-20261216": {
+      "accuracy_pct": 19.2,
+      "accuracy_ci95": [
+        15.8,
+        22.6
+      ],
+      "retention_pct": 47.24054391330255,
+      "retention_ci95": [
+        45.86729563366765,
+        48.7209526045009
+      ],
+      "correct": 96,
+      "parse_failures": 177,
+      "length_caps": 150
+    },
+    "teal": {
+      "accuracy_pct": 35.8,
+      "accuracy_ci95": [
+        31.6,
+        40.0
+      ],
+      "retention_pct": 47.43770921128697,
+      "retention_ci95": [
+        47.27051787448113,
+        47.59984012771316
+      ],
+      "correct": 179,
+      "parse_failures": 120,
+      "length_caps": 85
+    }
+  },
+  "contrasts": {
+    "general-20261203 minus dense": {
+      "delta_pp": -25.800000000000004,
+      "ci95": [
+        -30.4,
+        -21.4
+      ],
+      "wins": 18,
+      "losses": 147,
+      "retention_gap_pp": -55.1683981657649,
+      "matched": null
+    },
+    "general-20261203 minus teal": {
+      "delta_pp": -23.4,
+      "ci95": [
+        -27.799999999999997,
+        -19.0
+      ],
+      "wins": 16,
+      "losses": 133,
+      "retention_gap_pp": -2.6061073770518703,
+      "matched": false
+    },
+    "general-20261216 minus dense": {
+      "delta_pp": -26.6,
+      "ci95": [
+        -31.2,
+        -22.2
+      ],
+      "wins": 17,
+      "losses": 150,
+      "retention_gap_pp": -54.39568636812945,
+      "matched": null
+    },
+    "general-20261216 minus teal": {
+      "delta_pp": -24.199999999999996,
+      "ci95": [
+        -28.400000000000002,
+        -20.0
+      ],
+      "wins": 13,
+      "losses": 134,
+      "retention_gap_pp": -1.8333955794164183,
+      "matched": false
+    },
+    "math-20261203 minus dense": {
+      "delta_pp": -23.000000000000004,
+      "ci95": [
+        -27.200000000000003,
+        -18.6
+      ],
+      "wins": 15,
+      "losses": 130,
+      "retention_gap_pp": -54.76546930406331,
+      "matched": null
+    },
+    "math-20261203 minus general-20261203": {
+      "delta_pp": 2.799999999999999,
+      "ci95": [
+        -0.8000000000000007,
+        6.399999999999999
+      ],
+      "wins": 47,
+      "losses": 33,
+      "retention_gap_pp": 0.40292886170158937,
+      "matched": true
+    },
+    "math-20261203 minus teal": {
+      "delta_pp": -20.599999999999998,
+      "ci95": [
+        -24.8,
+        -16.4
+      ],
+      "wins": 17,
+      "losses": 120,
+      "retention_gap_pp": -2.203178515350281,
+      "matched": false
+    },
+    "math-20261216 minus dense": {
+      "delta_pp": -19.000000000000004,
+      "ci95": [
+        -23.200000000000003,
+        -14.600000000000001
+      ],
+      "wins": 23,
+      "losses": 118,
+      "retention_gap_pp": -52.75945608669745,
+      "matched": null
+    },
+    "math-20261216 minus general-20261216": {
+      "delta_pp": 7.6,
+      "ci95": [
+        4.200000000000001,
+        11.0
+      ],
+      "wins": 58,
+      "losses": 20,
+      "retention_gap_pp": 1.636230281431999,
+      "matched": false
+    },
+    "math-20261216 minus teal": {
+      "delta_pp": -16.599999999999998,
+      "ci95": [
+        -20.8,
+        -12.399999999999999
+      ],
+      "wins": 23,
+      "losses": 106,
+      "retention_gap_pp": -0.1971652979844194,
+      "matched": true
+    },
+    "teal minus dense": {
+      "delta_pp": -2.4000000000000057,
+      "ci95": [
+        -6.0,
+        1.2000000000000028
+      ],
+      "wins": 37,
+      "losses": 49,
+      "retention_gap_pp": -52.56229078871303,
+      "matched": null
+    }
+  }
+}

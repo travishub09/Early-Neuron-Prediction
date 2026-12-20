@@ -1,0 +1,65 @@
+{
+  "model": {
+    "id": "mistralai/Mistral-7B-v0.1",
+    "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "tokenizer_id": "mistralai/Mistral-7B-v0.1",
+    "tokenizer_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "backbone_dtype": "bfloat16",
+    "planner_storage_dtype": "float32",
+    "planner_compute": "CUDA bfloat16 autocast"
+  },
+  "architecture": {
+    "layers": 32,
+    "hidden": 4096,
+    "heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "ffn": 14336,
+    "vocab": 32000,
+    "dense_mlp_prefix": 2,
+    "attention": "all dense",
+    "gates": "SwiGLU neurons in layers 2..31; down-projection inputs masked in step 1",
+    "backbone_parameters": 7241732096,
+    "backbone_breakdown": {
+      "embeddings": 131072000,
+      "attention": 1342177280,
+      "mlp": 5637144576,
+      "normalization": 266240,
+      "lm_head": 131072000
+    },
+    "planner_parameters": 337038080,
+    "planner_breakdown": {
+      "previous_tables": 117440512,
+      "previous_available": 256,
+      "mask_tables": 106430464,
+      "layer_embedding": 7680,
+      "output_weight": 110100480,
+      "output_bias": 430080,
+      "context_projection": 1048576,
+      "blocks": 1579520,
+      "final_norm": 512
+    },
+    "planner": {
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "expansion": 4,
+      "steps": 30
+    }
+  },
+  "predictor_inputs": "Residual after the second layer (zero-based index 1) normalized by nonlearned RMS; previous language token strong bits from all 32 layers. Strong means abs(SwiGLU activation) > per-neuron q75 from 16 reserved training windows. Weak=0; unobserved=-1, strong=1. Only observed strong units contribute through previous tables. Autoregressive layer planner conditions on its previously predicted layer masks, not current-token suffix observations.",
+  "normalization": "Backbone RMSNorm has learned weight, no bias. Planner context RMS has no learned parameters. Each of two CausalBlocks has two affine LayerNorms; final affine LayerNorm; epsilon PyTorch default 1e-5. Predictor normalization is before each block attention/MLP.",
+  "seeds": {
+    "training": 20261114,
+    "split": 20261219,
+    "permutation": 20261220,
+    "bootstrap": 20261221
+  },
+  "windows": "Full prompts. Dense prefill except final colon input, exactly one masked prediction per item; left padding excluded. No generated continuation. Question and choices unaltered in both conditions.",
+  "source": {
+    "calibration": "cais/mmlu",
+    "config": "all",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "split": "validation"
+  }
+}

@@ -1,0 +1,2196 @@
+{
+  "d16-math-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-math-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0625,
+      "validation_retention": 0.5034335533667647,
+      "absolute_error": 0.0034335533667646523,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.46863942139361964
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.5034335533667647
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.14422965049743652,
+        0.48787039518356323,
+        0.5320064425468445,
+        0.5792936086654663,
+        0.6920965313911438,
+        0.725892186164856,
+        0.700771689414978,
+        0.658440113067627,
+        0.654761791229248,
+        0.6599535346031189,
+        0.6391381621360779,
+        0.6407673954963684
+      ],
+      "observed_cutoffs": [
+        0.02498490922152996,
+        0.0344131775200367,
+        0.04949840530753136,
+        0.06458363682031631,
+        0.07165482640266418,
+        0.07589755207300186,
+        0.08108309656381607,
+        0.09286843240261078,
+        0.10512518137693405,
+        0.10276811569929123,
+        0.10559659451246262,
+        0.1098393127322197,
+        0.11549627780914307,
+        0.1414240151643753
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8786,
+      "kept_sum": 4467.622985839844,
+      "retention": 0.5084933969769911,
+      "frozen_sha256": "c6ba53cc39e1da8038fb6e0b211174dfd013a0430857ed4a26b3ab87e12eee56"
+    }
+  },
+  "d16-general-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-general-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0703125,
+      "validation_retention": 0.49829191782030785,
+      "absolute_error": 0.0017080821796921497,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.448972846022835
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4928188105525379
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5425210275985795
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.5146571093698527
+        },
+        {
+          "shift": -0.078125,
+          "retention": 0.505091139393994
+        },
+        {
+          "shift": -0.0703125,
+          "retention": 0.49829191782030785
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.13641715049743652,
+        0.48005789518356323,
+        0.5241939425468445,
+        0.5714811086654663,
+        0.6842840313911438,
+        0.718079686164856,
+        0.692959189414978,
+        0.650627613067627,
+        0.646949291229248,
+        0.6521410346031189,
+        0.6313256621360779,
+        0.6329548954963684
+      ],
+      "observed_cutoffs": [
+        0.024790475144982338,
+        0.03414537012577057,
+        0.049113206565380096,
+        0.06408104300498962,
+        0.07109721004962921,
+        0.07530691474676132,
+        0.08045210689306259,
+        0.09214572608470917,
+        0.10430709272623062,
+        0.10196836292743683,
+        0.1047748401761055,
+        0.10898453742265701,
+        0.11459747701883316,
+        0.1403234452009201
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9024,
+      "kept_sum": 4537.9557247161865,
+      "retention": 0.5028762992814924,
+      "frozen_sha256": "23784b691538890e9ba6c89da19535ccfe7c6351bb957cb0d3f3067480982fbb"
+    }
+  },
+  "d04-math-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-math-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.1015625,
+      "validation_retention": 0.5022007062644068,
+      "absolute_error": 0.0022007062644068265,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.42990492068557223
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.471379398505246
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5167336868291109
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.49443916454271664
+        },
+        {
+          "shift": -0.109375,
+          "retention": 0.5081586085251771
+        },
+        {
+          "shift": -0.1015625,
+          "retention": 0.5022007062644068
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.48121368885040283,
+        0.6100720763206482,
+        0.6297515630722046,
+        0.6369088888168335,
+        0.620115339756012,
+        0.5560837388038635,
+        0.48678648471832275,
+        0.533615231513977,
+        0.5109269618988037,
+        0.5085375308990479,
+        0.4956614375114441,
+        0.45648717880249023,
+        0.4044643044471741,
+        0.46566832065582275,
+        0.5213401913642883,
+        0.5591529607772827,
+        0.667068362236023,
+        0.708185076713562,
+        0.674397885799408,
+        0.6237883567810059,
+        0.6266791224479675,
+        0.6427603960037231,
+        0.6140628457069397,
+        0.6079502105712891
+      ],
+      "observed_cutoffs": [
+        0.024406135082244873,
+        0.033615995198488235
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8938,
+      "kept_sum": 4659.913583755493,
+      "retention": 0.5213597654682808,
+      "frozen_sha256": "bff4704d605430dbe316282ec77b1874a87c054b22218cb665eeaeeee8024d1c"
+    }
+  },
+  "d04-general-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-general-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.232421875,
+      "validation_retention": 0.5043576831508698,
+      "absolute_error": 0.004357683150869818,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.3121031204027635
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.3616478098128846
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.393685829856179
+        },
+        {
+          "shift": -0.25,
+          "retention": 0.5166480861696547
+        },
+        {
+          "shift": -0.1875,
+          "retention": 0.45287295231234315
+        },
+        {
+          "shift": -0.21875,
+          "retention": 0.4898244217001506
+        },
+        {
+          "shift": -0.234375,
+          "retention": 0.5061318486330354
+        },
+        {
+          "shift": -0.2265625,
+          "retention": 0.4919544926957588
+        },
+        {
+          "shift": -0.23046875,
+          "retention": 0.4920270047798386
+        },
+        {
+          "shift": -0.232421875,
+          "retention": 0.5043576831508698
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.35035431385040283,
+        0.4792127013206482,
+        0.4988921880722046,
+        0.5060495138168335,
+        0.48925596475601196,
+        0.4252243638038635,
+        0.35592710971832275,
+        0.40275585651397705,
+        0.3800675868988037,
+        0.37767815589904785,
+        0.3648020625114441,
+        0.32562780380249023,
+        0.2736049294471741,
+        0.33480894565582275,
+        0.39048081636428833,
+        0.4282935857772827,
+        0.536208987236023,
+        0.577325701713562,
+        0.543538510799408,
+        0.49292898178100586,
+        0.49581974744796753,
+        0.5119010210037231,
+        0.4832034707069397,
+        0.47709083557128906
+      ],
+      "observed_cutoffs": [
+        0.021412504836916924,
+        0.02949269488453865
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8910,
+      "kept_sum": 4471.156309127808,
+      "retention": 0.5018132782410558,
+      "frozen_sha256": "c4b8be5b768c7ec6a6bcf24d5c6c0289941871c797d61a94f3e55644948553b7"
+    }
+  },
+  "d08-math-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-math-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.033203125,
+      "validation_retention": 0.5042401935682894,
+      "absolute_error": 0.004240193568289419,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.48695536069793327
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.5172918262926687
+        },
+        {
+          "shift": -0.03125,
+          "retention": 0.4933291591293575
+        },
+        {
+          "shift": -0.046875,
+          "retention": 0.506887876805562
+        },
+        {
+          "shift": -0.0390625,
+          "retention": 0.51032809315614
+        },
+        {
+          "shift": -0.03515625,
+          "retention": 0.5092965784532506
+        },
+        {
+          "shift": -0.033203125,
+          "retention": 0.5042401935682894
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.46543753147125244,
+        0.6310610771179199,
+        0.5628979206085205,
+        0.6033313274383545,
+        0.5844426155090332,
+        0.5785878896713257,
+        0.5657881498336792,
+        0.5327121019363403,
+        0.48249608278274536,
+        0.538661539554596,
+        0.5911357402801514,
+        0.6354312896728516,
+        0.7535250782966614,
+        0.7912431955337524,
+        0.754991888999939,
+        0.7059248089790344,
+        0.7066749334335327,
+        0.7165415287017822,
+        0.6888579726219177,
+        0.6787928342819214
+      ],
+      "observed_cutoffs": [
+        0.026260780170559883,
+        0.036170508712530136,
+        0.05202607437968254,
+        0.06788164377212524,
+        0.07531394064426422,
+        0.07977331429719925
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9001,
+      "kept_sum": 4616.9204387664795,
+      "retention": 0.5129341671777002,
+      "frozen_sha256": "e29600172fa5bba9e057354d605148c17a8bd17d0e03ee2077db515e9ed1653d"
+    }
+  },
+  "d08-general-20261203": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-general-20261203",
+      "kind": "adapt",
+      "adaptation_seed": 20261203,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.125,
+      "validation_retention": 0.5036397345406669,
+      "absolute_error": 0.0036397345406669057,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.38946520004902685
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4508718487732752
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5036397345406669
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.37364065647125244,
+        0.5392642021179199,
+        0.4711010456085205,
+        0.5115344524383545,
+        0.4926457405090332,
+        0.4867910146713257,
+        0.4739912748336792,
+        0.44091522693634033,
+        0.39069920778274536,
+        0.44686466455459595,
+        0.49933886528015137,
+        0.5436344146728516,
+        0.6617282032966614,
+        0.6994463205337524,
+        0.663195013999939,
+        0.6141279339790344,
+        0.6148780584335327,
+        0.6247446537017822,
+        0.5970610976219177,
+        0.5869959592819214
+      ],
+      "observed_cutoffs": [
+        0.02395745925605297,
+        0.03299801051616669,
+        0.04746289178729057,
+        0.06192777305841446,
+        0.06870818883180618,
+        0.0727764368057251
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9306,
+      "kept_sum": 4719.960670471191,
+      "retention": 0.5071954298808501,
+      "frozen_sha256": "db3f6d99f13123ee9ee55c4a091479ecb1b2b77de4c67622ad3f67416100f3c9"
+    }
+  },
+  "d16-math-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-math-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.03125,
+      "validation_retention": 0.4972992477148981,
+      "absolute_error": 0.002700752285101915,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.47930655592563765
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.5135621489322273
+        },
+        {
+          "shift": -0.03125,
+          "retention": 0.4972992477148981
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.17547965049743652,
+        0.5191203951835632,
+        0.5632564425468445,
+        0.6105436086654663,
+        0.7233465313911438,
+        0.757142186164856,
+        0.732021689414978,
+        0.689690113067627,
+        0.686011791229248,
+        0.6912035346031189,
+        0.6703881621360779,
+        0.6720173954963684
+      ],
+      "observed_cutoffs": [
+        0.025778014212846756,
+        0.035505566745996475,
+        0.051069650799036026,
+        0.06663373857736588,
+        0.07392939925193787,
+        0.07830679416656494,
+        0.08365695178508759,
+        0.09581638872623444,
+        0.10846220701932907,
+        0.10603032261133194,
+        0.10894858837127686,
+        0.11332598328590393,
+        0.11916251480579376,
+        0.1459132879972458
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8796,
+      "kept_sum": 4401.945049285889,
+      "retention": 0.5004485049210878,
+      "frozen_sha256": "2ad886e26776a1e5dac1fa5d103a12e6fc5ec66ce3d94f730ba31a59493d1003"
+    }
+  },
+  "d16-general-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-general-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0625,
+      "validation_retention": 0.4973202744496468,
+      "absolute_error": 0.0026797255503531736,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.45087222706433344
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4973202744496468
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5491915175825116
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.14422965049743652,
+        0.48787039518356323,
+        0.5320064425468445,
+        0.5792936086654663,
+        0.6920965313911438,
+        0.725892186164856,
+        0.700771689414978,
+        0.658440113067627,
+        0.654761791229248,
+        0.6599535346031189,
+        0.6391381621360779,
+        0.6407673954963684
+      ],
+      "observed_cutoffs": [
+        0.02498490922152996,
+        0.0344131775200367,
+        0.04949840530753136,
+        0.06458363682031631,
+        0.07165482640266418,
+        0.07589755207300186,
+        0.08108309656381607,
+        0.09286843240261078,
+        0.10512518137693405,
+        0.10276811569929123,
+        0.10559659451246262,
+        0.1098393127322197,
+        0.11549627780914307,
+        0.1414240151643753
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8897,
+      "kept_sum": 4447.910345077515,
+      "retention": 0.49993372429779864,
+      "frozen_sha256": "7108b6f0ee83a9ffd8ab0135d94a770eabbb01ed278284b5ae30df288b3f5dcc"
+    }
+  },
+  "d04-math-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-math-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.09375,
+      "validation_retention": 0.5003727823119487,
+      "absolute_error": 0.00037278231194870504,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.41594756219601176
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.48483861516545845
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5063299471973648
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.5003727823119487
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.48902618885040283,
+        0.6178845763206482,
+        0.6375640630722046,
+        0.6447213888168335,
+        0.627927839756012,
+        0.5638962388038635,
+        0.49459898471832275,
+        0.541427731513977,
+        0.5187394618988037,
+        0.5163500308990479,
+        0.5034739375114441,
+        0.46429967880249023,
+        0.4122768044471741,
+        0.47348082065582275,
+        0.5291526913642883,
+        0.5669654607772827,
+        0.674880862236023,
+        0.715997576713562,
+        0.682210385799408,
+        0.6316008567810059,
+        0.6344916224479675,
+        0.6505728960037231,
+        0.6218753457069397,
+        0.6157627105712891
+      ],
+      "observed_cutoffs": [
+        0.02459755353629589,
+        0.03387964889407158
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8941,
+      "kept_sum": 4523.828084945679,
+      "retention": 0.5059644430092471,
+      "frozen_sha256": "f88819fca236b1d29bc65e266972dbb2b29131c126a9dca676d09356fca966db"
+    }
+  },
+  "d04-general-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-general-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.1875,
+      "validation_retention": 0.49504080776896736,
+      "absolute_error": 0.004959192231032639,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.32792799731478955
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.3837333036529052
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.44203101664319405
+        },
+        {
+          "shift": -0.25,
+          "retention": 0.5562725377509309
+        },
+        {
+          "shift": -0.1875,
+          "retention": 0.49504080776896736
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.39527618885040283,
+        0.5241345763206482,
+        0.5438140630722046,
+        0.5509713888168335,
+        0.534177839756012,
+        0.4701462388038635,
+        0.40084898471832275,
+        0.44767773151397705,
+        0.4249894618988037,
+        0.42260003089904785,
+        0.4097239375114441,
+        0.37054967880249023,
+        0.3185268044471741,
+        0.37973082065582275,
+        0.43540269136428833,
+        0.4732154607772827,
+        0.581130862236023,
+        0.622247576713562,
+        0.588460385799408,
+        0.5378508567810059,
+        0.5407416224479675,
+        0.5568228960037231,
+        0.5281253457069397,
+        0.5220127105712891
+      ],
+      "observed_cutoffs": [
+        0.022396327927708626,
+        0.03084777109324932
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9352,
+      "kept_sum": 4528.064346313477,
+      "retention": 0.48418138861350263,
+      "frozen_sha256": "0e4d0a9a5fa6ea37bf0860e5b02e1ab0d427414f154167c7b693ca085d1e7a80"
+    }
+  },
+  "d08-math-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-math-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0625,
+      "validation_retention": 0.5019533849192526,
+      "absolute_error": 0.0019533849192525654,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.45526157244172977
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.5019533849192526
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.43614065647125244,
+        0.6017642021179199,
+        0.5336010456085205,
+        0.5740344524383545,
+        0.5551457405090332,
+        0.5492910146713257,
+        0.5364912748336792,
+        0.5034152269363403,
+        0.45319920778274536,
+        0.509364664554596,
+        0.5618388652801514,
+        0.6061344146728516,
+        0.7242282032966614,
+        0.7619463205337524,
+        0.725695013999939,
+        0.6766279339790344,
+        0.6773780584335327,
+        0.6872446537017822,
+        0.6595610976219177,
+        0.6494959592819214
+      ],
+      "observed_cutoffs": [
+        0.025502583011984825,
+        0.03512619808316231,
+        0.05052398890256882,
+        0.06592176854610443,
+        0.073139488697052,
+        0.07747011631727219
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9175,
+      "kept_sum": 4666.499938964844,
+      "retention": 0.5086103475711001,
+      "frozen_sha256": "2901a90997f3d2148711972ea8dd9c66b442ddb1fd9ae0ec35c8f530fdcdc4db"
+    }
+  },
+  "d08-general-20261216": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-general-20261216",
+      "kind": "adapt",
+      "adaptation_seed": 20261216,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.09765625,
+      "validation_retention": 0.5006292833445006,
+      "absolute_error": 0.0006292833445006307,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.4162933738761942
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4703279359130567
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5095213680105057
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.49494417221191894
+        },
+        {
+          "shift": -0.109375,
+          "retention": 0.5143440134206395
+        },
+        {
+          "shift": -0.1015625,
+          "retention": 0.5059993580775374
+        },
+        {
+          "shift": -0.09765625,
+          "retention": 0.5006292833445006
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.40098440647125244,
+        0.5666079521179199,
+        0.4984447956085205,
+        0.5388782024383545,
+        0.5199894905090332,
+        0.5141347646713257,
+        0.5013350248336792,
+        0.46825897693634033,
+        0.41804295778274536,
+        0.47420841455459595,
+        0.5266826152801514,
+        0.5709781646728516,
+        0.6890719532966614,
+        0.7267900705337524,
+        0.690538763999939,
+        0.6414716839790344,
+        0.6422218084335327,
+        0.6520884037017822,
+        0.6244048476219177,
+        0.6143397092819214
+      ],
+      "observed_cutoffs": [
+        0.02462158538401127,
+        0.03391274809837341,
+        0.04877861216664314,
+        0.06364447623491287,
+        0.0706128478050232,
+        0.07479387521743774
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9071,
+      "kept_sum": 4553.895294189453,
+      "retention": 0.502027923513334,
+      "frozen_sha256": "97ef5af0b1ef94570b13533c9b51e22f48f95207db9f39ea60f74b90ca506567"
+    }
+  },
+  "d16-math-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-math-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0625,
+      "validation_retention": 0.4955787572456075,
+      "absolute_error": 0.004421242754392485,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.4617113702186989
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4955787572456075
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5297432957553158
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.14422965049743652,
+        0.48787039518356323,
+        0.5320064425468445,
+        0.5792936086654663,
+        0.6920965313911438,
+        0.725892186164856,
+        0.700771689414978,
+        0.658440113067627,
+        0.654761791229248,
+        0.6599535346031189,
+        0.6391381621360779,
+        0.6407673954963684
+      ],
+      "observed_cutoffs": [
+        0.02498490922152996,
+        0.0344131775200367,
+        0.04949840530753136,
+        0.06458363682031631,
+        0.07165482640266418,
+        0.07589755207300186,
+        0.08108309656381607,
+        0.09286843240261078,
+        0.10512518137693405,
+        0.10276811569929123,
+        0.10559659451246262,
+        0.1098393127322197,
+        0.11549627780914307,
+        0.1414240151643753
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8810,
+      "kept_sum": 4400.5072231292725,
+      "retention": 0.4994900366775565,
+      "frozen_sha256": "212f022990ab9648ed2c879c1aab3f9e39564ea564e2ff56e1cd45c4aef442de"
+    }
+  },
+  "d16-general-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 16,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d16-general-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.078125,
+      "validation_retention": 0.4999018476624474,
+      "absolute_error": 9.815233755261499e-05,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.4430574933544393
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.48787878429339215
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5336873174711816
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.5079633315236001
+        },
+        {
+          "shift": -0.078125,
+          "retention": 0.4999018476624474
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.12860465049743652,
+        0.47224539518356323,
+        0.5163814425468445,
+        0.5636686086654663,
+        0.6764715313911438,
+        0.710267186164856,
+        0.685146689414978,
+        0.642815113067627,
+        0.639136791229248,
+        0.6443285346031189,
+        0.6235131621360779,
+        0.6251423954963684
+      ],
+      "observed_cutoffs": [
+        0.02459755353629589,
+        0.03387964889407158,
+        0.0487310029566288,
+        0.06358235329389572,
+        0.07054392248392105,
+        0.07472086697816849,
+        0.07982601970434189,
+        0.09142863750457764,
+        0.10349536687135696,
+        0.10117483884096146,
+        0.10395947098731995,
+        0.10813640803098679,
+        0.11370567232370377,
+        0.13923142850399017
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8579,
+      "kept_sum": 4303.057123184204,
+      "retention": 0.5015802684676773,
+      "frozen_sha256": "a73b4da96d3e008cba4da8b8e8246aca734bca470929cb87dd6baf7756a72c69"
+    }
+  },
+  "d04-math-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-math-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.125,
+      "validation_retention": 0.504738902882214,
+      "absolute_error": 0.004738902882214013,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.4526443163934582
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.47163566613334273
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.504738902882214
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.45777618885040283,
+        0.5866345763206482,
+        0.6063140630722046,
+        0.6134713888168335,
+        0.596677839756012,
+        0.5326462388038635,
+        0.46334898471832275,
+        0.510177731513977,
+        0.4874894618988037,
+        0.48510003089904785,
+        0.4722239375114441,
+        0.43304967880249023,
+        0.3810268044471741,
+        0.44223082065582275,
+        0.49790269136428833,
+        0.5357154607772827,
+        0.643630862236023,
+        0.684747576713562,
+        0.650960385799408,
+        0.6003508567810059,
+        0.6032416224479675,
+        0.6193228960037231,
+        0.5906253457069397,
+        0.5845127105712891
+      ],
+      "observed_cutoffs": [
+        0.0238407664000988,
+        0.03283727914094925
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 9094,
+      "kept_sum": 4711.7052936553955,
+      "retention": 0.5181114244177915,
+      "frozen_sha256": "0ab2ae255068d08152400d6a5076b5f9c4c5c5f6d089695487143d8491cb704f"
+    }
+  },
+  "d04-general-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 4,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d04-general-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.1640625,
+      "validation_retention": 0.4984285560507797,
+      "absolute_error": 0.0015714439492203192,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.33649489274570055
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.4057213878350272
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.46400459621263584
+        },
+        {
+          "shift": -0.25,
+          "retention": 0.5758185032148216
+        },
+        {
+          "shift": -0.1875,
+          "retention": 0.5210597163855297
+        },
+        {
+          "shift": -0.15625,
+          "retention": 0.49325828431040997
+        },
+        {
+          "shift": -0.171875,
+          "retention": 0.5061868746892982
+        },
+        {
+          "shift": -0.1640625,
+          "retention": 0.4984285560507797
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.41871368885040283,
+        0.5475720763206482,
+        0.5672515630722046,
+        0.5744088888168335,
+        0.557615339756012,
+        0.4935837388038635,
+        0.42428648471832275,
+        0.47111523151397705,
+        0.4484269618988037,
+        0.44603753089904785,
+        0.4331614375114441,
+        0.39398717880249023,
+        0.3419643044471741,
+        0.40316832065582275,
+        0.45884019136428833,
+        0.4966529607772827,
+        0.604568362236023,
+        0.645685076713562,
+        0.611897885799408,
+        0.5612883567810059,
+        0.5641791224479675,
+        0.5802603960037231,
+        0.5515628457069397,
+        0.5454502105712891
+      ],
+      "observed_cutoffs": [
+        0.02292744070291519,
+        0.03157930448651314
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8311,
+      "kept_sum": 4182.15295791626,
+      "retention": 0.5032069495748117,
+      "frozen_sha256": "2d294b6e74af2bdd18f433349736dc5a47b88b42d7a363e7265f46b631214472"
+    }
+  },
+  "d08-math-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-math-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "math",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.0625,
+      "validation_retention": 0.5049040797034837,
+      "absolute_error": 0.004904079703483721,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.45889436224114305
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.5049040797034837
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.43614065647125244,
+        0.6017642021179199,
+        0.5336010456085205,
+        0.5740344524383545,
+        0.5551457405090332,
+        0.5492910146713257,
+        0.5364912748336792,
+        0.5034152269363403,
+        0.45319920778274536,
+        0.509364664554596,
+        0.5618388652801514,
+        0.6061344146728516,
+        0.7242282032966614,
+        0.7619463205337524,
+        0.725695013999939,
+        0.6766279339790344,
+        0.6773780584335327,
+        0.6872446537017822,
+        0.6595610976219177,
+        0.6494959592819214
+      ],
+      "observed_cutoffs": [
+        0.025502583011984825,
+        0.03512619808316231,
+        0.05052398890256882,
+        0.06592176854610443,
+        0.073139488697052,
+        0.07747011631727219
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8680,
+      "kept_sum": 4435.90020942688,
+      "retention": 0.5110484112242949,
+      "frozen_sha256": "2ed371ba80ac6627deeef963e91bc8fbd8e25748ede3bdd98b4ed406a039d890"
+    }
+  },
+  "d08-general-20261217": {
+    "settings": {
+      "seed": 20261113,
+      "variants": [
+        "autoregressive"
+      ],
+      "copy_tokens": 10000000,
+      "scheduled_tokens": 1000000,
+      "e2e_tokens_per_budget": 2000000,
+      "budgets": [
+        50
+      ],
+      "sequence_length": 512,
+      "width": 256,
+      "depth": 2,
+      "heads": 4,
+      "copy_learning_rate": 0.0003,
+      "quality_learning_rate": 3e-05,
+      "weight_decay": 0.01,
+      "warmup_tokens": 20000,
+      "positive_weight": 2.0,
+      "beta": 1.0,
+      "epsilon": 0.01,
+      "alpha_initial": 0.1,
+      "dual_learning_rate": 0.05,
+      "maximum_alpha": 100.0,
+      "hard_fraction": 0.2,
+      "temperatures": [
+        1.0,
+        0.1
+      ],
+      "checkpoint_every_tokens": 250000,
+      "quality_checkpoint_tokens": [
+        1000000,
+        2000000
+      ],
+      "teacher_head_chunk_size": 32,
+      "eval_batch_size": 16,
+      "validation_documents_per_domain": 8,
+      "calibration_tolerance": 0.0005,
+      "calibration_max_evaluations": 20,
+      "history_training": "Two-pass approximation: no-history current-policy recording pass, then shifted actual recorded observations. Exact sequential history at evaluation.",
+      "compute_scope": "Routed MLP neuron retention; attention and first two layers remain dense. Predictor overhead reported separately; no measured sparse speedup claimed.",
+      "commit_depth": 8,
+      "previous_path": true,
+      "run_previous_path_ablation": false,
+      "calibration_strict": false,
+      "name": "d08-general-20261217",
+      "kind": "adapt",
+      "adaptation_seed": 20261217,
+      "arm": "general",
+      "format": null,
+      "data_seed": 20261113
+    },
+    "calibration": {
+      "target": 0.5,
+      "shift": -0.1015625,
+      "validation_retention": 0.5029124914228065,
+      "absolute_error": 0.0029124914228064736,
+      "tolerance": 0.005,
+      "trials": [
+        {
+          "shift": 0.0,
+          "retention": 0.40852749580626146
+        },
+        {
+          "shift": -0.0625,
+          "retention": 0.46642060518031253
+        },
+        {
+          "shift": -0.125,
+          "retention": 0.5145431766526994
+        },
+        {
+          "shift": -0.09375,
+          "retention": 0.486136438416653
+        },
+        {
+          "shift": -0.109375,
+          "retention": 0.5124186982790299
+        },
+        {
+          "shift": -0.1015625,
+          "retention": 0.5029124914228065
+        }
+      ],
+      "nonmonotonic_pairs": [],
+      "matched": true,
+      "offsets": [
+        0.39707815647125244,
+        0.5627017021179199,
+        0.4945385456085205,
+        0.5349719524383545,
+        0.5160832405090332,
+        0.5102285146713257,
+        0.4974287748336792,
+        0.46435272693634033,
+        0.41413670778274536,
+        0.47030216455459595,
+        0.5227763652801514,
+        0.5670719146728516,
+        0.6851657032966614,
+        0.7228838205337524,
+        0.686632513999939,
+        0.6375654339790344,
+        0.6383155584335327,
+        0.6481821537017822,
+        0.6204985976219177,
+        0.6104334592819214
+      ],
+      "observed_cutoffs": [
+        0.0245255958288908,
+        0.033780537545681,
+        0.04858844354748726,
+        0.06339634954929352,
+        0.07033755630254745,
+        0.07450228184461594
+      ]
+    },
+    "confirmation": {
+      "questions": 64,
+      "executions": 8808,
+      "kept_sum": 4422.739751815796,
+      "retention": 0.5021275830853538,
+      "frozen_sha256": "6fb9da20e28e3d6e2e0d2097f0d4323d9ca4a9c7f9a222784f0efe898942d9bf"
+    }
+  }
+}

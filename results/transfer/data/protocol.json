@@ -1,0 +1,66 @@
+{
+  "planner": {
+    "q75": 75,
+    "target_percent": 50,
+    "positive_weight": 2,
+    "rms_scale_learned": false,
+    "training_passes": 2,
+    "text_validation_documents": 24,
+    "text_mix": [
+      80,
+      10,
+      10
+    ],
+    "max_padded_positions": 640,
+    "gradient_norm": 1,
+    "noisy_fraction_percent": 80,
+    "sources": [
+      "Original planner implementation and adaptation code under methods/math-adaptation"
+    ]
+  },
+  "design": {
+    "seeds": 3,
+    "pairs_gsm8k": 6,
+    "fit": 64,
+    "confirm": 64,
+    "trial_limit": 12,
+    "acceptance_percent": [
+      45,
+      55
+    ],
+    "match_tolerance_pp": 1,
+    "fit_tolerance_pp": 0.5,
+    "gsm8k_shots": 8,
+    "transfer_shots": 4,
+    "interval_percent": 95,
+    "math_verify": "0.8.0",
+    "source": "Transfer evaluation protocol and analysis.py, grade.py, text_summary.py"
+  },
+  "prior": {
+    "depth_resamples": 2000,
+    "mmlu_shots": 5,
+    "letters": 4,
+    "history_targets": [
+      50,
+      40,
+      30,
+      20
+    ],
+    "hellaswag_targets": [
+      48,
+      40,
+      30,
+      20
+    ],
+    "prompt_lengths": [
+      64,
+      512,
+      1024
+    ],
+    "source": "public@5191af6 commit-depth/PLAN.md, methods/historical_task, methods/original/scripts and paper/measurements.json"
+  },
+  "provenance": {
+    "public_records": "5191af6e96e0f135df18f88c8b47b501efd6eda5",
+    "note": "Retrospective index of the fixed method settings. The analysis uses shared parent planners."
+  }
+}
